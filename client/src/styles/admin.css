@@ -316,3 +316,138 @@
     gap: 9px;
   }
 }
+
+/* =================================
+   Trang duyet cong thuc (Admin)
+================================= */
+.admin-recipe-count {
+  margin: 0 0 12px;
+  color: #777777;
+  font-size: 13px;
+}
+
+.admin-recipe-error {
+  color: #a94e42;
+  background: #fbe9e6;
+}
+
+.admin-recipe-card {
+  min-width: 0;
+  padding: 19px 20px;
+  background: #ffffff;
+  border: 1px solid #eaded5;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(92, 57, 35, 0.035);
+}
+
+.admin-recipe-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.admin-recipe-thumb {
+  flex: 0 0 auto;
+  width: 110px;
+  height: 110px;
+  overflow: hidden;
+  background: #fff2e8;
+  border-radius: 8px;
+}
+
+.admin-recipe-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-recipe-thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 34px;
+}
+
+.admin-recipe-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-recipe-desc,
+.admin-recipe-ingredients,
+.admin-recipe-reason {
+  margin: 8px 0 0;
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.admin-recipe-reason {
+  color: #a94e42;
+}
+
+.admin-recipe-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 13px;
+  color: #c7663d;
+  background: #ffffff;
+  border: 1px solid #e5b9a1;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.admin-recipe-link:hover {
+  background: #fff7f1;
+}
+
+.admin-recipe-reject-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.admin-recipe-reject-form label {
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-recipe-reject-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9c8bd;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.admin-recipe-reject-form small {
+  align-self: flex-end;
+  color: #999999;
+  font-size: 11px;
+}
+
+.admin-recipe-card > small:last-child {
+  display: inline-block;
+  margin-top: 10px;
+  color: #999999;
+  font-size: 11px;
+}
+
+@media (max-width: 550px) {
+  .admin-recipe-body {
+    flex-direction: column;
+  }
+
+  .admin-recipe-thumb {
+    width: 100%;
+    height: 160px;
+  }
+}

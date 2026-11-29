@@ -206,3 +206,30 @@
     box-shadow: 0 2px 6px rgba(216, 117, 74, 0.28);
   }
 }
+
+/* =================================
+   13. HEADER MÁY TÍNH NHỎ
+   Admin có thêm 2 mục menu: khi màn hình không đủ rộng
+   thì menu xuống hàng thứ hai thay vì bị rớt chữ.
+================================= */
+
+@media (min-width: 769px) and (max-width: 1240px) {
+  .header-container:has(.main-nav .nav-link:nth-child(6)) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .header-container:has(.main-nav .nav-link:nth-child(6)) .header-actions {
+    order: 1;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .header-container:has(.main-nav .nav-link:nth-child(6)) .main-nav {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+  }
+}
+

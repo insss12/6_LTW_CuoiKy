@@ -92,12 +92,21 @@ function SiteHeader() {
           </NavLink>
 
           {user?.role === "admin" && (
-            <NavLink
-              to="/quan-tri/binh-luan"
-              className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-            >
-              Kiểm duyệt bình luận
-            </NavLink>
+            <>
+              <NavLink
+                to="/quan-tri/cong-thuc"
+                className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+              >
+                Duyệt công thức
+              </NavLink>
+
+              <NavLink
+                to="/quan-tri/binh-luan"
+                className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+              >
+                Kiểm duyệt bình luận
+              </NavLink>
+            </>
           )}
 
         </nav>
