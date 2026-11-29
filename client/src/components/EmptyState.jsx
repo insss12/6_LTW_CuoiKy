@@ -1,19 +1,19 @@
-function EmptyState({ onReset }) {
+// Khung thông báo khi không có dữ liệu, đang tải hoặc bị lỗi.
+// Có thể kèm một nút (actionLabel + onAction) hoặc phần tử tùy ý (children, ví dụ một Link).
+function EmptyState({ title, message, actionLabel, onAction, children }) {
   return (
-    <div className="empty-state">
+    <div className="simple-empty">
+      {title && <h3>{title}</h3>}
 
-      <div className="empty-icon">🍳</div>
+      {message && <p>{message}</p>}
 
-      <h3>Chưa tìm thấy món ăn phù hợp</h3>
+      {actionLabel && onAction && (
+        <button type="button" onClick={onAction}>
+          {actionLabel}
+        </button>
+      )}
 
-      <p>
-        Hãy thử tên món khác hoặc thay đổi nguyên liệu tìm kiếm.
-      </p>
-
-      <button type="button" onClick={onReset}>
-        Xóa bộ lọc
-      </button>
-
+      {children}
     </div>
   );
 }

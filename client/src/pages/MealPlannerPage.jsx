@@ -86,6 +86,12 @@ function MealPlannerPage() {
     dispatch(clearMeal({ token, weekStart, date: day.iso, mealType: meal.key }));
   }
 
+  // Mở hộp thoại in của trình duyệt; chọn "Lưu dưới dạng PDF" để có file PDF.
+  // Giao diện khi in được quy định bằng @media print trong meal-planner.css.
+  function handlePrint() {
+    window.print();
+  }
+
   function handleClearWeek() {
     if (window.confirm("Xóa toàn bộ thực đơn của tuần này?")) {
       dispatch(clearWeek({ token, weekStart }));
@@ -103,15 +109,31 @@ function MealPlannerPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="planner-clear"
-          onClick={handleClearWeek}
-          disabled={saving || meals.length === 0}
-        >
-          Xóa cả tuần
-        </button>
+        <div className="planner-actions">
+          <button
+            type="button"
+            className="planner-print"
+            onClick={handlePrint}
+            disabled={loading || meals.length === 0}
+          >
+            In / Lưu PDF
+          </button>
+
+          <button
+            type="button"
+            className="planner-clear"
+            onClick={handleClearWeek}
+            disabled={saving || meals.length === 0}
+          >
+            Xóa cả tuần
+          </button>
+        </div>
       </header>
+
+      {/* Tiêu đề chỉ hiện khi in */}
+      <div className="print-only print-title">
+        <h2>Bếp Nhà · Thực đơn tuần {formatWeekRange(weekStart)}</h2>
+      </div>
 
       <WeekNavigator
         label={formatWeekRange(weekStart)}

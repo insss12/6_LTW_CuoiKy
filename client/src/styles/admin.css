@@ -542,3 +542,62 @@
   color: #c7842a;
   font-size: 18px;
 }
+
+/* =================================
+   Quan ly loai mon (Admin)
+================================= */
+.admin-category-form,
+.admin-category-row {
+  min-width: 0;
+  padding: 19px 20px;
+  background: #ffffff;
+  border: 1px solid #eaded5;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(92, 57, 35, 0.035);
+}
+
+.admin-category-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.admin-category-form h2 {
+  margin: 0 0 4px;
+  color: #444444;
+  font-size: 18px;
+}
+
+.admin-category-form label,
+.admin-category-edit label {
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-category-form input,
+.admin-category-edit input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9c8bd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.admin-category-form input:focus,
+.admin-category-edit input:focus {
+  outline: none;
+  border-color: #d8754a;
+}
+
+.admin-category-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-category-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -7,7 +7,9 @@ import {
 
 import { Link } from "react-router-dom";
 
+import EmptyState from "../components/EmptyState";
 import RecipeCard from "../components/RecipeCard";
+import SectionHeading from "../components/SectionHeading";
 import useAuth from "../hooks/useAuth";
 
 import { apiRequest, getErrorMessage } from "../services/api";
@@ -106,16 +108,12 @@ function FavoritesPage() {
             </section>
 
             <section className="simple-recipes">
-                <h2>Công thức đã thích</h2>
+                <SectionHeading title="Công thức đã thích" />
 
                 {loading ? (
-                    <div className="simple-empty">
-                        Đang tải danh sách...
-                    </div>
+                    <EmptyState message="Đang tải danh sách..." />
                 ) : error ? (
-                    <div className="simple-empty">
-                        <p>{error}</p>
-                    </div>
+                    <EmptyState message={error} />
                 ) : (
                     <>
                         <p>
@@ -124,24 +122,17 @@ function FavoritesPage() {
                         </p>
 
                         {favorites.length === 0 ? (
-                            <div className="simple-empty">
-                                <h3>
-                                    Bạn chưa có món yêu thích nào
-                                </h3>
-
-                                <p>
-                                    Nhấn biểu tượng trái tim
-                                    trên công thức để thêm vào
-                                    danh sách.
-                                </p>
-
+                            <EmptyState
+                                title="Bạn chưa có món yêu thích nào"
+                                message="Nhấn biểu tượng trái tim trên công thức để thêm vào danh sách."
+                            >
                                 <Link
                                     to="/cong-dong"
                                     className="load-more-button"
                                 >
                                     Khám phá Cộng đồng
                                 </Link>
-                            </div>
+                            </EmptyState>
                         ) : (
                             <div className="simple-recipe-list">
                                 {favorites.map((recipe) => (

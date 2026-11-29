@@ -33,6 +33,34 @@
   font-size: 15px;
 }
 
+.planner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.planner-print {
+  padding: 10px 16px;
+  color: #ffffff;
+  background: #d8754a;
+  border: 1px solid #d8754a;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.planner-print:hover:not(:disabled) {
+  background: #bd6038;
+}
+
+.planner-print:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.print-only {
+  display: none;
+}
+
 .planner-clear {
   padding: 10px 16px;
   color: #b3261e;
@@ -373,5 +401,94 @@
 
   .planner-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =================================
+   IN THỰC ĐƠN TUẦN (Ctrl+P hoặc nút "In / Lưu PDF")
+   Chỉ giữ lại bảng thực đơn và danh sách đi chợ
+================================= */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  /* Ẩn mọi thứ chỉ dùng để thao tác trên màn hình */
+  .site-header,
+  .site-footer,
+  .planner-header,
+  .week-navigator,
+  .planner-count,
+  .meal-slot-actions,
+  .meal-slot-add,
+  .shopping-header button,
+  .picker-backdrop,
+  .form-message {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-title h2 {
+    margin: 0 0 12px;
+    color: #c96c3c;
+    font-size: 20px;
+  }
+
+  .planner-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .planner-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .planner-day {
+    padding: 8px;
+    break-inside: avoid;
+    border-color: #cccccc;
+  }
+
+  .planner-day h2 {
+    font-size: 14px;
+  }
+
+  .meal-slot.filled {
+    background: #ffffff;
+    border-color: #dddddd;
+  }
+
+  /* Bữa chưa chọn món hiện dấu gạch thay vì nút */
+  .meal-slot:not(.filled)::after {
+    content: "—";
+    color: #aaaaaa;
+  }
+
+  .meal-slot-recipe a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  /* Danh sách đi chợ in sang trang mới, giữ ô tick để đánh dấu bằng bút */
+  .shopping-list {
+    margin-top: 0;
+    padding: 0;
+    border: none;
+    break-before: page;
+  }
+
+  .shopping-list li {
+    break-inside: avoid;
   }
 }

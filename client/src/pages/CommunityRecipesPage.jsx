@@ -1,7 +1,11 @@
 import { useState } from "react";
 
+import CategoryTabs from "../components/CategoryTabs";
+import EmptyState from "../components/EmptyState";
 import RecipeCard from "../components/RecipeCard";
+import RecipeFilters from "../components/RecipeFilters";
 import SearchBox from "../components/SearchBox";
+import SectionHeading from "../components/SectionHeading";
 import useCategories from "../hooks/useCategories";
 import useDebounce from "../hooks/useDebounce";
 import useRecipeList from "../hooks/useRecipeList";
@@ -12,6 +16,9 @@ function CommunityRecipesPage() {
   const [keyword, setKeyword] = useState("");
   const [ingredients, setIngredients] = useState("");
   const [categoryId, setCategoryId] = useState("");
+  const [difficulty, setDifficulty] = useState("");
+  const [maxTime, setMaxTime] = useState("");
+  const [sort, setSort] = useState("");
 
   const { categories } = useCategories();
 
@@ -21,7 +28,7 @@ function CommunityRecipesPage() {
 
   const { items, total, loading, loadingMore, error, hasMore, loadMore } =
     useRecipeList(
-      { q: debouncedKeyword, ingredients: debouncedIngredients, category: categoryId },
+      { q: debouncedKeyword, ingredients: debouncedIngredients, category: categoryId, difficulty, maxTime, sort },
       { limit: PAGE_SIZE }
     );
 
@@ -29,6 +36,9 @@ function CommunityRecipesPage() {
     setKeyword("");
     setIngredients("");
     setCategoryId("");
+    setDifficulty("");
+    setMaxTime("");
+    setSort("");
   }
 
   return (
@@ -53,58 +63,46 @@ function CommunityRecipesPage() {
       />
 
       <section className="simple-category">
-        <h2>Danh mục món ăn</h2>
+        <SectionHeading title="Danh mục món ăn" />
 
-        <div className="simple-category-list">
-          <button
-            type="button"
-            className={categoryId === "" ? "selected" : ""}
-            onClick={() => setCategoryId("")}
-          >
-            Tất cả
-          </button>
+        <CategoryTabs
+          categories={categories}
+          activeId={categoryId}
+          onChange={setCategoryId}
+        />
 
-          {categories.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={categoryId === item.id ? "selected" : ""}
-              onClick={() => setCategoryId(item.id)}
-            >
-              {item.name}
-            </button>
-          ))}
-        </div>
+        <RecipeFilters
+          difficulty={difficulty}
+          onDifficultyChange={setDifficulty}
+          maxTime={maxTime}
+          onMaxTimeChange={setMaxTime}
+          sort={sort}
+          onSortChange={setSort}
+        />
       </section>
 
       <section className="simple-recipes">
-        <h2>Tất cả công thức</h2>
+        <SectionHeading title="Tất cả công thức" />
 
         {loading ? (
           <p>Đang tải công thức...</p>
         ) : error ? (
-          <div className="simple-empty">
-            <h3>Không tải được công thức</h3>
-            <p>{error}</p>
-          </div>
+          <EmptyState title="Không tải được công thức" message={error} />
         ) : (
           <>
             <p>Có {total} công thức.</p>
 
             {items.length === 0 ? (
-              <div className="simple-empty">
-                <h3>Không tìm thấy công thức</h3>
-
-                <p>
-                  {debouncedIngredients
-                    ? "Chưa có món nào dùng các nguyên liệu này. Hãy thử bớt nguyên liệu hoặc đổi tên khác."
-                    : "Hãy thử tìm kiếm bằng tên món khác."}
-                </p>
-
-                <button type="button" onClick={handleReset}>
-                  Xóa bộ lọc
-                </button>
-              </div>
+              <EmptyState
+                title="Không tìm thấy công thức"
+                message={
+                  debouncedIngredients
+                  ? "Chưa có món nào dùng các nguyên liệu này. Hãy thử bớt nguyên liệu hoặc đổi tên khác."
+                  : "Hãy thử tìm kiếm bằng tên món khác."
+                }
+                actionLabel="Xóa bộ lọc"
+                onAction={handleReset}
+              />
             ) : (
               <div className="simple-recipe-list">
                 {items.map((recipe) => (

@@ -557,3 +557,68 @@
         margin-left: 0;
     }
 }
+
+/* Chọn số người ăn */
+
+.servings-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 12px 0 20px;
+    color: #777777;
+    font-size: 13px;
+}
+
+.servings-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid #e5d3c8;
+    border-radius: 999px;
+}
+
+.servings-stepper button {
+    width: 30px;
+    height: 30px;
+    color: #c7663d;
+    background: #fff2e8;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.servings-stepper button:hover:not(:disabled) {
+    color: #ffffff;
+    background: #d8754a;
+}
+
+.servings-stepper button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.servings-stepper output {
+    min-width: 64px;
+    text-align: center;
+    color: #444444;
+    font-size: 14px;
+}
+
+.servings-reset {
+    padding: 6px 12px;
+    color: #c7663d;
+    background: transparent;
+    border: 1px solid #e5b9a1;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.servings-reset:hover {
+    background: #fff7f1;
+}

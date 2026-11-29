@@ -255,3 +255,64 @@
   font-size: 12px;
   font-weight: 400;
 }
+
+/* Tiêu đề khu vực (SectionHeading) */
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #c7663d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.section-heading p {
+  margin: -8px 0 15px;
+  color: #777777;
+  font-size: 14px;
+}
+
+/* Bộ lọc độ khó, thời gian, sắp xếp */
+
+.recipe-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.recipe-filters label {
+  flex: 1 1 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 260px;
+}
+
+.recipe-filters span {
+  color: #444444;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recipe-filters select {
+  padding: 10px 12px;
+  color: #444444;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.recipe-filters select:focus {
+  outline: none;
+  border-color: #d8754a;
+}
+
+@media (max-width: 550px) {
+  .recipe-filters label {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

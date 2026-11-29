@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
     Link,
     useLocation,
@@ -9,12 +9,14 @@ import {
 import FavoriteButton from "../components/FavoriteButton";
 import RecipeImage from "../components/RecipeImage";
 import ReviewSection from "../components/ReviewSection";
+import ServingsControl from "../components/ServingsControl";
 import StarRating from "../components/StarRating";
 
 import "../styles/detail.css";
 import "../styles/Community.css";
 
 import { RecipeFormatter } from "../utils/recipeHelpers";
+import { scaleIngredients } from "../utils/recipeScaling";
 import { ApiError, getErrorMessage } from "../services/api";
 import { fetchRecipe, STATUS_LABELS } from "../services/recipeApi";
 
@@ -34,6 +36,9 @@ function RecipeDetailPage() {
 
     // Điểm trung bình: lấy từ công thức, sau đó được ReviewSection cập nhật
     const [summary, setSummary] = useState({ average: 0, count: 0 });
+
+    // Số người ăn đang chọn (null = dùng khẩu phần gốc của công thức)
+    const [servings, setServings] = useState(null);
 
     // Lấy công thức từ server (đợi AuthContext khôi phục đăng nhập xong để
     // chủ món/Admin xem được món chưa duyệt)
@@ -80,6 +85,27 @@ function RecipeDetailPage() {
             active = false;
         };
     }, [id, token, authLoading]);
+
+    // Sang công thức khác thì quay về khẩu phần gốc
+    useEffect(() => {
+        setServings(null);
+    }, [recipe?.id]);
+
+    const baseServings = recipe?.servings || 1;
+    const currentServings = servings ?? baseServings;
+
+    // Lượng nguyên liệu tính lại theo số người đang chọn
+    const scaledIngredients = useMemo(
+        () =>
+            recipe
+                ? scaleIngredients(
+                      recipe.ingredients,
+                      baseServings,
+                      currentServings
+                  )
+                : [],
+        [recipe, baseServings, currentServings]
+    );
 
     // Chỉ món đã duyệt mới có lượt xem, tim và đánh giá
     const isApproved = recipe?.status === "approved";
@@ -274,14 +300,15 @@ function RecipeDetailPage() {
                             <h2>Nguyên liệu</h2>
                         </div>
 
-                        <p className="detail-subtitle">
-                            Chuẩn bị nguyên liệu cho{" "}
-                            {recipe.servings} người.
-                        </p>
+                        <ServingsControl
+                            baseServings={baseServings}
+                            value={currentServings}
+                            onChange={setServings}
+                        />
 
                         <ul className="ingredient-list">
 
-                            {recipe.ingredients.map(
+                            {scaledIngredients.map(
                                 (ingredient, index) => {
                                     const amount =
                                         RecipeFormatter.ingredientAmount(

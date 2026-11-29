@@ -10,6 +10,7 @@ import favoriteRoutes from "./routes/favoriteRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import adminReviewRoutes from "./routes/adminReviewRoutes.js";
 import recipeRoutes from "./routes/recipeRoutes.js";
+import adminCategoryRoutes from "./routes/adminCategoryRoutes.js";
 import adminRecipeRoutes from "./routes/adminRecipeRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
@@ -83,6 +84,7 @@ app.use("/api/meal-plans", mealPlanRoutes);
 
 // API kiểm duyệt công thức (Admin)
 app.use("/api/admin/recipes", adminRecipeRoutes);
+app.use("/api/admin/categories", adminCategoryRoutes);
 
 // API thống kê (Admin)
 app.use("/api/admin/stats", adminStatsRoutes);

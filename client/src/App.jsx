@@ -14,6 +14,7 @@ import MyRecipesPage from "./pages/MyRecipesPage";
 import RecipeFormPage from "./pages/RecipeFormPage";
 import FavoritesPage from "./pages/FavoritesPage";
 import MealPlannerPage from "./pages/MealPlannerPage";
+import AdminCategoriesPage from "./pages/AdminCategoriesPage";
 import AdminCommentsPage from "./pages/AdminCommentsPage";
 import AdminRecipesPage from "./pages/AdminRecipesPage";
 import AdminStatsPage from "./pages/AdminStatsPage";
@@ -47,6 +48,8 @@ function App() {
 
         <Route element={<ProtectedRoute roles={["admin"]} />}>
           <Route path="/quan-tri/cong-thuc" element={<AdminRecipesPage />} />
+
+          <Route path="/quan-tri/loai-mon" element={<AdminCategoriesPage />} />
 
           <Route path="/quan-tri/thong-ke" element={<AdminStatsPage />} />
 

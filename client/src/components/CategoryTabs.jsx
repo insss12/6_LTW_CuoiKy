@@ -1,22 +1,29 @@
-function CategoryTabs({
-  categories,
-  activeCategory,
-  onCategoryChange
-}) {
+// Hàng nút chọn loại món. categories: [{ id, name }]; activeId rỗng nghĩa là "Tất cả".
+function CategoryTabs({ categories, activeId, onChange, allLabel = "Tất cả" }) {
   return (
-    <div className="category-tabs">
+    <div
+      className="simple-category-list"
+      role="group"
+      aria-label="Danh mục món ăn"
+    >
+      <button
+        type="button"
+        className={activeId === "" ? "selected" : ""}
+        aria-pressed={activeId === ""}
+        onClick={() => onChange("")}
+      >
+        {allLabel}
+      </button>
+
       {categories.map((category) => (
         <button
-          key={category}
+          key={category.id}
           type="button"
-          className={
-            activeCategory === category
-              ? "category-tab active"
-              : "category-tab"
-          }
-          onClick={() => onCategoryChange(category)}
+          className={activeId === category.id ? "selected" : ""}
+          aria-pressed={activeId === category.id}
+          onClick={() => onChange(category.id)}
         >
-          {category}
+          {category.name}
         </button>
       ))}
     </div>
