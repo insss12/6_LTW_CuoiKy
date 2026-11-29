@@ -101,6 +101,13 @@ function SiteHeader() {
               </NavLink>
 
               <NavLink
+                to="/quan-tri/thong-ke"
+                className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+              >
+                Thống kê
+              </NavLink>
+
+              <NavLink
                 to="/quan-tri/binh-luan"
                 className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
               >

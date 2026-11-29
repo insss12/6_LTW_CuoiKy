@@ -4,6 +4,7 @@ import Review from "../models/Review.js";
 import ApiError from "../utils/ApiError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { resolveRecipe } from "../utils/recipeRef.js";
+import { refreshRecipeRating } from "../utils/recipeRating.js";
 
 // Chuyển dữ liệu Review thành JSON an toàn.
 // review.recipe cần được populate("recipe", "legacyKey title") để có recipeKey/recipeTitle.
@@ -125,6 +126,9 @@ export const saveReview = asyncHandler(async (req, res) => {
         }
     ).populate("user", "name");
 
+    // Nhận xét quay về "chờ duyệt" nên không còn được tính vào điểm trung bình
+    await refreshRecipeRating(recipe);
+
     res.status(200).json({
         success: true,
         message: "Nhận xét đã gửi và đang chờ Admin kiểm duyệt",
@@ -148,6 +152,8 @@ export const deleteMyReview = asyncHandler(async (req, res) => {
     if (result.deletedCount === 0) {
         throw ApiError.notFound("Không tìm thấy nhận xét của bạn");
     }
+
+    await refreshRecipeRating(recipe);
 
     res.status(200).json({
         success: true,
@@ -223,6 +229,9 @@ async function moderateReview(req, status) {
 
     await review.save();
 
+    // Duyệt hoặc ẩn nhận xét làm điểm trung bình của món thay đổi
+    await refreshRecipeRating(review.recipe);
+
     return review;
 }
 
@@ -257,6 +266,8 @@ export const deleteReviewByAdmin = asyncHandler(async (req, res) => {
     if (!review) {
         throw ApiError.notFound("Không tìm thấy nhận xét");
     }
+
+    await refreshRecipeRating(review.recipe);
 
     res.status(200).json({
         success: true,

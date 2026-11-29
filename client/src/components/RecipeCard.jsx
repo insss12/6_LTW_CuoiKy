@@ -35,6 +35,13 @@ function RecipeCard({ recipe, onFavoriteChange }) {
 
                 <p>{recipe.description}</p>
 
+                {recipe.ratingCount > 0 && (
+                    <p className="recipe-rating">
+                        ★ {recipe.ratingAvg.toFixed(1)}{" "}
+                        <span>({recipe.ratingCount} đánh giá)</span>
+                    </p>
+                )}
+
                 {recipe.matchCount !== undefined && (
                     <p className="recipe-match">
                         Khớp {recipe.matchCount}/{recipe.ingredientTotal} nguyên liệu

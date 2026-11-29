@@ -213,7 +213,7 @@
    thì menu xuống hàng thứ hai thay vì bị rớt chữ.
 ================================= */
 
-@media (min-width: 769px) and (max-width: 1240px) {
+@media (min-width: 769px) and (max-width: 1340px) {
   .header-container:has(.main-nav .nav-link:nth-child(6)) {
     flex-wrap: wrap;
     justify-content: center;

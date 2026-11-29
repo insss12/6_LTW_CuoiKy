@@ -9,7 +9,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "seed": "node src/scripts/seed.js",
-    "migrate:refs": "node src/scripts/migrateRecipeRefs.js"
+    "migrate:refs": "node src/scripts/migrateRecipeRefs.js",
+    "recalc:ratings": "node src/scripts/recalcRatings.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

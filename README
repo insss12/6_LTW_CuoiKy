@@ -46,6 +46,7 @@ Client chạy tại http://localhost:5173.
 |---|---|
 | `npm run seed` | Thêm những dữ liệu còn thiếu. Chạy nhiều lần vẫn an toàn, không ghi đè bản đã chỉnh sửa |
 | `npm run seed -- --reset` | Xóa và nạp lại 8 công thức mẫu (không đụng tới món do người dùng đăng) |
+| `npm run recalc:ratings` | Tính lại điểm sao trung bình và số lượt đánh giá của mọi công thức từ nhận xét đã duyệt |
 | `node src/scripts/createAdmin.js <email> <mật khẩu> [tên]` | Tạo hoặc nâng một tài khoản lên Admin |
 
 ## API công thức (đã có)
@@ -61,6 +62,7 @@ Client chạy tại http://localhost:5173.
 | GET | /api/admin/recipes?status= | Admin | `pending` (mặc định), `approved`, `rejected` |
 | PATCH | /api/admin/recipes/:id/approve | Admin | Duyệt |
 | PATCH | /api/admin/recipes/:id/reject | Admin | Từ chối, body: `{ "reason": "..." }` |
+| GET | /api/admin/stats/top-rated?limit= | Admin | Món được đánh giá cao nhất (Aggregation trên nhận xét đã duyệt) |
 
 ## Yêu thích, đánh giá, lượt xem
 `:recipeKey` nhận **`_id` của công thức** hoặc mã cũ của món mẫu (ví dụ `mau-1`). Chỉ công thức đã được duyệt mới có thể thích, đánh giá, đếm lượt xem.

@@ -242,3 +242,16 @@
   font-size: 12px;
   font-weight: 600;
 }
+
+.simple-recipe-info .recipe-rating {
+  margin: 0 0 6px;
+  color: #c7842a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.simple-recipe-info .recipe-rating span {
+  color: #888888;
+  font-size: 12px;
+  font-weight: 400;
+}

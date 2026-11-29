@@ -14,6 +14,7 @@ import adminRecipeRoutes from "./routes/adminRecipeRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import mealPlanRoutes from "./routes/mealPlanRoutes.js";
+import adminStatsRoutes from "./routes/adminStatsRoutes.js";
 import { UPLOAD_ROOT } from "./middleware/upload.js";
 
 import notFound from "./middleware/notFound.js";
@@ -82,6 +83,9 @@ app.use("/api/meal-plans", mealPlanRoutes);
 
 // API kiểm duyệt công thức (Admin)
 app.use("/api/admin/recipes", adminRecipeRoutes);
+
+// API thống kê (Admin)
+app.use("/api/admin/stats", adminStatsRoutes);
 
 // Xử lý lỗi
 app.use(notFound);
