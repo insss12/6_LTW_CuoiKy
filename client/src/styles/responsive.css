@@ -3,18 +3,6 @@
 ================================= */
 
 @media (max-width: 768px) {
-  .header-container {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .main-nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 18px;
-  }
-
   .simple-recipe-list,
   .my-recipes-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -50,32 +38,6 @@
   .simple-recipe-list,
   .my-recipes-list {
     grid-template-columns: 1fr;
-  }
-
-  .header-container {
-    gap: 12px;
-  }
-
-  .main-nav {
-    gap: 12px;
-  }
-
-  .nav-link {
-    font-size: 12px;
-  }
-
-  .header-actions {
-    gap: 10px;
-  }
-
-  .header-actions .login-link {
-    font-size: 12px;
-  }
-
-  .header-actions .header-button {
-    display: inline-block;
-    padding: 9px 12px;
-    font-size: 12px;
   }
 
   .detail-intro h1 {
@@ -134,5 +96,113 @@
 
   .auth-form {
     padding: 22px 17px;
+  }
+}
+
+/* =================================
+   12. HEADER TRÊN ĐIỆN THOẠI / TABLET
+   (chỉ áp dụng khi màn hình <= 768px,
+   giao diện máy tính không bị ảnh hưởng)
+================================= */
+
+@media (max-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 247, 241, 0.97);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid #f3e1d5;
+    box-shadow: 0 2px 12px rgba(199, 102, 61, 0.08);
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    padding: 10px 14px 0;
+  }
+
+  /* Hàng 1: lời chào + nút đăng nhập / đăng ký */
+  .header-actions {
+    order: 1;
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .header-actions .user-name {
+    margin-right: auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c7663d;
+  }
+
+  .header-actions .login-link {
+    padding: 7px 16px;
+    border: 1px solid #ecd2c2;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c7663d;
+  }
+
+  .header-actions .header-button {
+    padding: 8px 16px;
+    border: 1px solid #d8754a;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(216, 117, 74, 0.28);
+  }
+
+  /* Hàng 2: menu dạng viên thuốc, vuốt ngang được */
+  .main-nav {
+    order: 2;
+    width: calc(100% + 28px);
+    margin: 0 -14px;
+    padding: 10px 14px 12px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 1px solid #f0dccf;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #5a4a42;
+  }
+
+  .nav-link:hover {
+    color: #c7663d;
+    border-color: #e5b9a1;
+  }
+
+  .nav-link.active {
+    background: #d8754a;
+    border-color: #d8754a;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(216, 117, 74, 0.28);
   }
 }

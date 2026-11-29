@@ -1,5 +1,6 @@
+import { useEffect, useRef } from "react";
 import { useDispatch } from "react-redux";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import useAuth from "../hooks/useAuth";
 import { resetMealPlan } from "../store/mealPlanSlice";
@@ -8,6 +9,19 @@ function SiteHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const location = useLocation();
+  const navRef = useRef(null);
+
+  // Trên điện thoại: tự cuộn menu để mục đang chọn luôn hiện ra giữa
+  useEffect(() => {
+    const nav = navRef.current;
+    const active = nav?.querySelector(".nav-link.active");
+    if (!nav || !active) return;
+    nav.scrollTo({
+      left: active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [location.pathname, user]);
 
   function handleLogout() {
     logout();
@@ -29,7 +43,7 @@ function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="main-nav">
+        <nav className="main-nav" ref={navRef}>
 
           <NavLink
             to="/"

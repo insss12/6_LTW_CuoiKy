@@ -21,11 +21,25 @@ import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
 
-const allowedOrigin =
-    process.env.CLIENT_URL || "http://localhost:5173";
+// CLIENT_URL có thể ghi nhiều địa chỉ, ngăn cách bằng dấu phẩy
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+// Khi phát triển: cho phép mở client bằng localhost hoặc IP mạng nội bộ (thử trên điện thoại)
+const isLocalDevOrigin = (origin) =>
+    /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+):5173$/.test(origin);
 
 app.use(cors({
-    origin: allowedOrigin
+    origin: (origin, callback) => {
+        const allowed =
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            (process.env.NODE_ENV !== "production" && isLocalDevOrigin(origin));
+
+        callback(null, allowed);
+    }
 }));
 
 app.use(express.json({

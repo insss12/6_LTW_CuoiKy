@@ -3,6 +3,13 @@ import { Link } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import { apiRequest } from "../services/api";
 
+// Trạng thái của nhận xét trên server: pending | approved | hidden
+const STATUS_LABELS = {
+  pending: "Chờ duyệt",
+  approved: "Đã duyệt",
+  hidden: "Đã ẩn"
+};
+
 function AdminCommentsPage() {
   const { token } = useAuth();
   const [comments, setComments] = useState([]);
@@ -14,9 +21,13 @@ function AdminCommentsPage() {
   const loadComments = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await apiRequest(`/admin/comments?status=${status}`, { token });
-      setComments(result.comments || []);
+      const result = await apiRequest(
+        `/admin/reviews?status=${status}&page=1&limit=50`,
+        { token }
+      );
+      setComments(result.items || []);
     } catch (error) {
+      setComments([]);
       setMessage(error.message || "Không tải được bình luận.");
     } finally {
       setLoading(false);
@@ -27,14 +38,13 @@ function AdminCommentsPage() {
     loadComments();
   }, [loadComments]);
 
-  async function moderate(commentId, nextStatus) {
+  async function moderate(commentId, action) {
     setWorkingId(commentId);
     setMessage("");
     try {
-      const result = await apiRequest(`/admin/comments/${commentId}`, {
+      const result = await apiRequest(`/admin/reviews/${commentId}/${action}`, {
         method: "PATCH",
-        token,
-        body: { status: nextStatus }
+        token
       });
       setMessage(result.message || "Đã cập nhật trạng thái.");
       await loadComments();
@@ -59,7 +69,7 @@ function AdminCommentsPage() {
       <div className="admin-comment-filters">
         <button className={status === "pending" ? "active" : ""} onClick={() => { setMessage(""); setStatus("pending"); }}>Chờ duyệt</button>
         <button className={status === "approved" ? "active" : ""} onClick={() => { setMessage(""); setStatus("approved"); }}>Đã duyệt</button>
-        <button className={status === "rejected" ? "active" : ""} onClick={() => { setMessage(""); setStatus("rejected"); }}>Đã từ chối</button>
+        <button className={status === "hidden" ? "active" : ""} onClick={() => { setMessage(""); setStatus("hidden"); }}>Đã ẩn</button>
       </div>
 
       {message && <p className="admin-comment-message">{message}</p>}
@@ -74,24 +84,25 @@ function AdminCommentsPage() {
                   <strong>{item.recipeTitle || item.recipeKey}</strong>
                   <small>Mã món: {item.recipeKey}</small>
                 </div>
-                <span className={`admin-comment-status ${item.status}`}>{item.status}</span>
+                <span className={`admin-comment-status ${item.status}`}>{STATUS_LABELS[item.status] || item.status}</span>
               </div>
               <div className="admin-comment-author">
                 {item.userName} {item.userEmail ? `· ${item.userEmail}` : ""} · {new Date(item.createdAt).toLocaleString("vi-VN")}
               </div>
               <div className="admin-comment-rating">{ "★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</div>
               <p>{item.comment}</p>
-              {status === "pending" && (
-                <div className="admin-comment-actions">
-                  <button disabled={workingId === item.id} onClick={() => moderate(item.id, "approved")}>Duyệt bình luận</button>
-                  <button disabled={workingId === item.id} className="reject" onClick={() => moderate(item.id, "rejected")}>Từ chối</button>
-                </div>
-              )}
-              {status === "rejected" && (
-                <div className="admin-comment-actions">
-                  <button disabled={workingId === item.id} onClick={() => moderate(item.id, "approved")}>Duyệt lại</button>
-                </div>
-              )}
+              <div className="admin-comment-actions">
+                {item.status !== "approved" && (
+                  <button disabled={workingId === item.id} onClick={() => moderate(item.id, "approve")}>
+                    {item.status === "hidden" ? "Duyệt lại" : "Duyệt bình luận"}
+                  </button>
+                )}
+                {item.status !== "hidden" && (
+                  <button disabled={workingId === item.id} className="reject" onClick={() => moderate(item.id, "hide")}>
+                    Ẩn bình luận
+                  </button>
+                )}
+              </div>
               {workingId === item.id && <small>Đang cập nhật...</small>}
             </article>
           ))}

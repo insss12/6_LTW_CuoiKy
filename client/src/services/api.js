@@ -1,5 +1,8 @@
+// Không đặt VITE_API_URL thì tự dùng cùng địa chỉ với trang web (localhost trên máy tính,
+// IP mạng nội bộ khi mở bằng điện thoại), server luôn ở cổng 5000.
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL ||
+  `http://${window.location.hostname}:5000/api`;
 
 export class ApiError extends Error {
   constructor(message, status, details) {

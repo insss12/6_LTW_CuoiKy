@@ -209,7 +209,8 @@
   background: #e8f4e8;
 }
 
-.admin-comment-status.rejected {
+.admin-comment-status.rejected,
+.admin-comment-status.hidden {
   color: #ad5145;
   background: #fbe9e6;
 }
