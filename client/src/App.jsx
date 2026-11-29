@@ -13,13 +13,9 @@ import NotFoundPage from "./pages/NotFoundPage";
 import MyRecipesPage from "./pages/MyRecipesPage";
 import RecipeFormPage from "./pages/RecipeFormPage";
 import FavoritesPage from "./pages/FavoritesPage";
+import MealPlannerPage from "./pages/MealPlannerPage";
 import AdminCommentsPage from "./pages/AdminCommentsPage";
 
-import "./styles/Community.css";
-import "./styles/admin.css";
-
-import "./styles/Community.css";
-import "./styles/admin.css";
 
 function App() {
   return (
@@ -28,6 +24,8 @@ function App() {
         <Route index element={<HomePage />} />
 
         <Route path="/cong-dong" element={<CommunityRecipesPage />} />
+
+        <Route path="/thuc-don-tuan" element={<MealPlannerPage />} />
 
         <Route path="/cong-thuc/:id" element={<RecipeDetailPage />} />
 

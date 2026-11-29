@@ -1,0 +1,377 @@
+/* =================================
+   THỰC ĐƠN TUẦN VÀ DANH SÁCH ĐI CHỢ
+   (nạp trước responsive.css)
+================================= */
+
+.planner-page {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.planner-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 28px 25px;
+  background: #fff3e9;
+  border: 1px solid #f0d8c5;
+  border-radius: 8px;
+}
+
+.planner-header h1 {
+  margin: 0 0 8px;
+  color: #c96c3c;
+  font-size: 28px;
+}
+
+.planner-header p {
+  margin: 0;
+  color: #666666;
+  font-size: 15px;
+}
+
+.planner-clear {
+  padding: 10px 16px;
+  color: #b3261e;
+  background: white;
+  border: 1px solid #b3261e;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.planner-clear:hover:not(:disabled) {
+  background: #fdeceb;
+}
+
+.planner-clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.week-navigator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px 0 10px;
+}
+
+.week-navigator strong {
+  min-width: 170px;
+  color: #444444;
+  text-align: center;
+}
+
+.week-navigator button {
+  padding: 9px 14px;
+  color: #d8754a;
+  background: white;
+  border: 1px solid #d8754a;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.week-navigator button:hover:not(:disabled) {
+  background: #fff3e9;
+}
+
+.week-navigator button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.week-navigator .week-today {
+  color: white;
+  background: #d8754a;
+}
+
+.week-navigator .week-today:hover:not(:disabled) {
+  background: #bd6038;
+}
+
+.planner-count {
+  margin: 10px 0 16px;
+  color: #777777;
+  font-size: 14px;
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.planner-day {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #eadfd6;
+  border-radius: 8px;
+}
+
+.planner-day h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding-bottom: 8px;
+  color: #c96c3c;
+  border-bottom: 1px solid #f0d8c5;
+  font-size: 16px;
+}
+
+.planner-day h2 small {
+  color: #999999;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.meal-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #fafafa;
+  border: 1px dashed #dddddd;
+  border-radius: 6px;
+}
+
+.meal-slot.filled {
+  background: #fffaf6;
+  border: 1px solid #f0d8c5;
+}
+
+.meal-slot-label {
+  color: #888888;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.meal-slot-recipe a {
+  display: block;
+  color: #333333;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.meal-slot-recipe a:hover {
+  color: #d8754a;
+}
+
+.meal-slot-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.meal-slot-actions button,
+.meal-slot-add {
+  padding: 6px 10px;
+  color: #d8754a;
+  background: white;
+  border: 1px solid #d8754a;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.meal-slot-actions button:hover:not(:disabled),
+.meal-slot-add:hover:not(:disabled) {
+  background: #fff3e9;
+}
+
+.meal-slot-actions button:disabled,
+.meal-slot-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.meal-slot-actions .meal-slot-remove {
+  color: #b3261e;
+  border-color: #b3261e;
+}
+
+/* ---------- Hộp thoại chọn món ---------- */
+
+.picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 15px 15px;
+  background: rgba(0, 0, 0, 0.45);
+  overflow-y: auto;
+}
+
+.picker {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.picker-header h2 {
+  margin: 0;
+  color: #c96c3c;
+  font-size: 18px;
+}
+
+.picker-header button {
+  padding: 4px 9px;
+  background: none;
+  border: none;
+  font-size: 18px;
+}
+
+.picker input[type="search"] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.picker input[type="search"]:focus {
+  outline: none;
+  border-color: #d8754a;
+}
+
+.picker-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker-list li + li {
+  margin-top: 8px;
+}
+
+.picker-list button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  background: white;
+  border: 1px solid #eadfd6;
+  border-radius: 6px;
+}
+
+.picker-list button:hover {
+  background: #fff3e9;
+  border-color: #d8754a;
+}
+
+.picker-list span {
+  color: #888888;
+  font-size: 12px;
+}
+
+/* ---------- Danh sách đi chợ ---------- */
+
+.shopping-list {
+  margin-top: 30px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #eadfd6;
+  border-radius: 8px;
+}
+
+.shopping-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.shopping-header h2 {
+  margin: 0;
+  color: #c96c3c;
+  font-size: 20px;
+}
+
+.shopping-header button {
+  padding: 8px 14px;
+  color: #d8754a;
+  background: white;
+  border: 1px solid #d8754a;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.shopping-header button:hover {
+  background: #fff3e9;
+}
+
+.shopping-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopping-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #f3ece6;
+}
+
+.shopping-list li label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.shopping-name {
+  flex: 1;
+  font-weight: bold;
+}
+
+.shopping-amount {
+  color: #a65332;
+}
+
+.shopping-list li small {
+  display: block;
+  margin: 4px 0 0 26px;
+  color: #999999;
+  font-size: 12px;
+}
+
+.shopping-list li.bought .shopping-name,
+.shopping-list li.bought .shopping-amount {
+  color: #aaaaaa;
+  text-decoration: line-through;
+}
+
+@media (max-width: 768px) {
+  .planner-page {
+    padding: 0 15px;
+  }
+
+  .planner-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .planner-grid {
+    grid-template-columns: 1fr;
+  }
+}

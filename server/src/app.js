@@ -13,6 +13,7 @@ import recipeRoutes from "./routes/recipeRoutes.js";
 import adminRecipeRoutes from "./routes/adminRecipeRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
+import mealPlanRoutes from "./routes/mealPlanRoutes.js";
 import { UPLOAD_ROOT } from "./middleware/upload.js";
 
 import notFound from "./middleware/notFound.js";
@@ -61,6 +62,9 @@ app.use("/uploads", express.static(UPLOAD_ROOT, {
     maxAge: "7d",
     setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff")
 }));
+
+// API thực đơn tuần (của riêng từng người dùng)
+app.use("/api/meal-plans", mealPlanRoutes);
 
 // API kiểm duyệt công thức (Admin)
 app.use("/api/admin/recipes", adminRecipeRoutes);

@@ -1,13 +1,18 @@
+import { useDispatch } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
 import useAuth from "../hooks/useAuth";
+import { resetMealPlan } from "../store/mealPlanSlice";
 
 function SiteHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   function handleLogout() {
     logout();
+    // Xóa thực đơn của người vừa đăng xuất khỏi Redux
+    dispatch(resetMealPlan());
     navigate("/");
   }
 
@@ -61,6 +66,15 @@ function SiteHeader() {
             }
           >
             Công thức của tôi
+          </NavLink>
+
+          <NavLink
+            to="/thuc-don-tuan"
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Thực đơn tuần
           </NavLink>
 
           {user?.role === "admin" && (
