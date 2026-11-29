@@ -1,0 +1,103 @@
+/* ========================================
+   BEP NHA - GIAO DIEN SANG / TOI
+   Mau sang la mac dinh. Khi <html> co
+   data-theme="dark" thi dung bo mau toi.
+   Cac file CSS khac chi dung var(--ten-mau).
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Nen */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f7f4f0;
+  --surface-faint: #fff8f2;
+  --surface-soft: #fff3e9;
+
+  /* Chu */
+  --text: #333333;
+  --text-2: #555555;
+  --text-muted: #888888;
+  --accent-text: #c96c3c;
+  --brown-text: #8a624f;
+
+  /* Vien */
+  --border-soft: #f0d6c7;
+  --border: #e6c9b8;
+
+  /* Trang thai */
+  --danger-bg: #fff1ee;
+  --danger-text: #b3261e;
+  --danger-border: #f5c2be;
+  --warn-bg: #fff4d6;
+  --warn-text: #94651e;
+  --ok-bg: #e2f6e8;
+  --ok-text: #1e7a3c;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #151110;
+  --surface: #1f1916;
+  --surface-muted: #2a2420;
+  --surface-faint: #251e1a;
+  --surface-soft: #2e2520;
+
+  --text: #f3ece7;
+  --text-2: #d6cbc3;
+  --text-muted: #a99d95;
+  --accent-text: #f0a47c;
+  --brown-text: #d9b8a6;
+
+  --border-soft: #3a2f2a;
+  --border: #4d3e36;
+
+  --danger-bg: #3a1f1c;
+  --danger-text: #ff9a90;
+  --danger-border: #6b2f2a;
+  --warn-bg: #3a3014;
+  --warn-text: #f2c14e;
+  --ok-bg: #16301f;
+  --ok-text: #6fd68f;
+}
+
+/* O nhap lieu khong tu dat mau van theo giao dien */
+input,
+textarea,
+select {
+  color: var(--text);
+  background: var(--surface);
+}
+
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* Nut chuyen sang / toi */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: background 0.18s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-soft);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #d8754a;
+  outline-offset: 2px;
+}

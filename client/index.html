@@ -10,6 +10,22 @@
     />
 
     <title>Bếp Nhà - Sổ tay công thức nấu ăn</title>
+    <script>
+      // Đặt giao diện sáng/tối trước khi tải React để trang không bị nháy
+      (function () {
+        try {
+          var theme = JSON.parse(localStorage.getItem("bepnha_theme"));
+
+          if (theme !== "dark" && theme !== "light") {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (error) {}
+      })();
+    </script>
   </head>
 
   <body>

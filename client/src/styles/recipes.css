@@ -5,9 +5,9 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    color: #c0392b;
-    background: #ffffff;
-    border: 1px solid #e3c3bd;
+    color: var(--danger-text);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 20px;
     cursor: pointer;
     transition: 0.2s ease;
@@ -30,7 +30,7 @@
 }
 
 .favorite-button:hover {
-    background: #fff1ee;
+    background: var(--danger-bg);
     transform: translateY(-1px);
 }
 

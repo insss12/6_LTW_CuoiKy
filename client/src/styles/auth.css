@@ -15,19 +15,19 @@
   max-width: 430px;
   padding: 30px;
   background: white;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--border);
   border-radius: 7px;
 }
 
 .auth-form h1 {
   text-align: center;
-  color: #c96c3c;
+  color: var(--accent-text);
   font-size: 26px;
 }
 
 .auth-form > p {
   text-align: center;
-  color: #777777;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -39,7 +39,7 @@
 .form-group label {
   display: block;
   margin-bottom: 8px;
-  color: #444444;
+  color: var(--text);
   font-size: 14px;
   font-weight: bold;
 }
@@ -47,7 +47,7 @@
 .form-group input {
   width: 100%;
   padding: 12px;
-  border: 1px solid #cccccc;
+  border: 1px solid var(--border);
   border-radius: 5px;
   font-size: 14px;
 }
@@ -75,8 +75,8 @@
 .form-message {
   margin-top: 15px;
   padding: 10px;
-  color: #a65332;
-  background: #fff3e9;
+  color: var(--accent-text);
+  background: var(--surface-soft);
   border-radius: 5px;
   font-size: 13px;
   line-height: 1.5;
@@ -85,7 +85,7 @@
 .auth-link {
   margin-top: 20px;
   text-align: center;
-  color: #666666;
+  color: var(--text-2);
   font-size: 13px;
 }
 
