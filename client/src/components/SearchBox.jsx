@@ -1,62 +1,46 @@
+// Ô tìm kiếm: theo tên món và theo nguyên liệu đang có.
+// Giá trị gõ vào do trang giữ (kèm useDebounce) nên component này chỉ hiển thị.
 function SearchBox({
+  title = "Tìm kiếm món ăn",
   keyword,
   onKeywordChange,
   ingredients,
   onIngredientsChange,
-  onSearch
+  onReset
 }) {
-  function handleSubmit(event) {
-    event.preventDefault();
-    onSearch();
-  }
-
   return (
-    <form className="search-form" onSubmit={handleSubmit}>
+    <section className="simple-search">
+      <h2>{title}</h2>
 
-      <div className="search-main">
+      <input
+        type="search"
+        placeholder="Nhập tên món ăn..."
+        aria-label="Tìm theo tên món ăn"
+        value={keyword}
+        onChange={(event) => onKeywordChange(event.target.value)}
+      />
 
-        <span className="search-icon">⌕</span>
+      <label htmlFor="ingredient-search" className="search-label">
+        Nguyên liệu bạn đang có
+      </label>
 
-        <input
-          type="search"
-          value={keyword}
-          onChange={(event) =>
-            onKeywordChange(event.target.value)
-          }
-          placeholder="Bạn muốn nấu món gì hôm nay?"
-          aria-label="Tìm theo tên món ăn"
-        />
-
-        <button type="submit">
-          Tìm kiếm
-        </button>
-
-      </div>
-
-      <div className="ingredient-search">
-
-        <label htmlFor="ingredient-input">
-          <span>✦</span>
-          Nguyên liệu bạn đang có
-        </label>
-
-        <input
-          id="ingredient-input"
-          type="text"
-          value={ingredients}
-          onChange={(event) =>
-            onIngredientsChange(event.target.value)
-          }
-          placeholder="Ví dụ: thịt gà, trứng, cà chua..."
-        />
-
-      </div>
+      <input
+        id="ingredient-search"
+        type="search"
+        placeholder="Ví dụ: thịt ba chỉ, trứng, cà chua"
+        value={ingredients}
+        onChange={(event) => onIngredientsChange(event.target.value)}
+      />
 
       <p className="search-hint">
-        Mẹo: Nhập nhiều nguyên liệu, ngăn cách bằng dấu phẩy.
+        Nhập nhiều nguyên liệu, ngăn cách bằng dấu phẩy. Món khớp nhiều
+        nguyên liệu nhất sẽ hiện trước.
       </p>
 
-    </form>
+      <button type="button" onClick={onReset}>
+        Xóa tìm kiếm
+      </button>
+    </section>
   );
 }
 

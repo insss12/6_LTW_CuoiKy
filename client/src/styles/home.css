@@ -214,3 +214,31 @@
   border: none;
   border-radius: 5px;
 }
+
+/* Tìm theo nguyên liệu */
+
+.search-label {
+  display: block;
+  margin: 4px 0 8px;
+  color: #444444;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-hint {
+  margin: -4px 0 14px;
+  color: #888888;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.simple-recipe-info .recipe-match {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 3px 10px;
+  color: #477747;
+  background: #e8f4e8;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}

@@ -51,7 +51,7 @@ Client chạy tại http://localhost:5173.
 ## API công thức (đã có)
 | Method | URL | Ai gọi được | Ghi chú |
 |---|---|---|---|
-| GET | /api/recipes | Khách | Chỉ món đã duyệt. Tham số: `q`, `category`, `difficulty`, `maxTime`, `sort`, `page`, `limit` |
+| GET | /api/recipes | Khách | Chỉ món đã duyệt. Tham số: `q`, `ingredients` (nhiều nguyên liệu ngăn cách bằng dấu phẩy, món khớp nhiều nhất hiện trước, kèm `matchCount`), `category`, `difficulty`, `maxTime`, `sort`, `page`, `limit` |
 | GET | /api/recipes/:id | Khách | Món chưa duyệt chỉ chủ sở hữu/Admin xem được |
 | GET | /api/recipes/mine | Thành viên | Công thức của mình, mọi trạng thái |
 | POST | /api/recipes | Thành viên | Thành viên đăng thì chờ duyệt, Admin đăng thì hiện luôn |

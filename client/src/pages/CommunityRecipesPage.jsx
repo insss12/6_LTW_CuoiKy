@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import RecipeCard from "../components/RecipeCard";
+import SearchBox from "../components/SearchBox";
 import useCategories from "../hooks/useCategories";
 import useDebounce from "../hooks/useDebounce";
 import useRecipeList from "../hooks/useRecipeList";
@@ -9,21 +10,24 @@ const PAGE_SIZE = 9;
 
 function CommunityRecipesPage() {
   const [keyword, setKeyword] = useState("");
+  const [ingredients, setIngredients] = useState("");
   const [categoryId, setCategoryId] = useState("");
 
   const { categories } = useCategories();
 
   // Chờ người dùng gõ xong mới gọi server
   const debouncedKeyword = useDebounce(keyword.trim(), 400);
+  const debouncedIngredients = useDebounce(ingredients.trim(), 400);
 
   const { items, total, loading, loadingMore, error, hasMore, loadMore } =
     useRecipeList(
-      { q: debouncedKeyword, category: categoryId },
+      { q: debouncedKeyword, ingredients: debouncedIngredients, category: categoryId },
       { limit: PAGE_SIZE }
     );
 
   function handleReset() {
     setKeyword("");
+    setIngredients("");
     setCategoryId("");
   }
 
@@ -39,21 +43,14 @@ function CommunityRecipesPage() {
         </p>
       </section>
 
-      <section className="simple-search">
-        <h2>Tìm kiếm công thức</h2>
-
-        <input
-          type="search"
-          placeholder="Nhập tên món ăn..."
-          aria-label="Tìm theo tên món ăn"
-          value={keyword}
-          onChange={(event) => setKeyword(event.target.value)}
-        />
-
-        <button type="button" onClick={handleReset}>
-          Xóa tìm kiếm
-        </button>
-      </section>
+      <SearchBox
+        title="Tìm kiếm công thức"
+        keyword={keyword}
+        onKeywordChange={setKeyword}
+        ingredients={ingredients}
+        onIngredientsChange={setIngredients}
+        onReset={handleReset}
+      />
 
       <section className="simple-category">
         <h2>Danh mục món ăn</h2>
@@ -98,7 +95,11 @@ function CommunityRecipesPage() {
               <div className="simple-empty">
                 <h3>Không tìm thấy công thức</h3>
 
-                <p>Hãy thử tìm kiếm bằng tên món khác.</p>
+                <p>
+                  {debouncedIngredients
+                    ? "Chưa có món nào dùng các nguyên liệu này. Hãy thử bớt nguyên liệu hoặc đổi tên khác."
+                    : "Hãy thử tìm kiếm bằng tên món khác."}
+                </p>
 
                 <button type="button" onClick={handleReset}>
                   Xóa bộ lọc

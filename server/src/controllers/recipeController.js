@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 import Category from "../models/Category.js";
 import Favorite from "../models/Favorite.js";
 import Recipe from "../models/Recipe.js";
@@ -40,6 +42,67 @@ const buildPagination = (page, limit, total) => ({
   totalPages: Math.ceil(total / limit)
 });
 
+// Tìm theo nguyên liệu đang có: ?ingredients=thit ba chi,trung,ca chua
+const MAX_SEARCH_INGREDIENTS = 10;
+
+// Tách chuỗi "Thịt ba chỉ, Trứng" thành ["thit ba chi", "trung"] (cùng cách chuẩn hóa với ingredientKeys)
+const parseIngredientTerms = (value) => {
+  const terms = [
+    ...new Set(
+      queryString(value)
+        .split(",")
+        .map(normalizeText)
+        .filter(Boolean)
+    )
+  ];
+
+  if (terms.length > MAX_SEARCH_INGREDIENTS) {
+    throw ApiError.badRequest(`Chỉ được tìm tối đa ${MAX_SEARCH_INGREDIENTS} nguyên liệu một lần`);
+  }
+
+  return terms;
+};
+
+// $in lọc các món có ít nhất một nguyên liệu trùng, Aggregation đếm số nguyên liệu khớp
+// để món khớp nhiều nhất (và còn thiếu ít nhất) hiện trước, rồi mới tới tiêu chí sắp xếp đã chọn.
+const searchByIngredients = async ({ filter, terms, sort, skip, limit }) => {
+  const match = {
+    ...filter,
+    // aggregate không tự ép kiểu như find, nên phải đổi _id loại món sang ObjectId
+    ...(filter.category && { category: new mongoose.Types.ObjectId(filter.category) }),
+    ingredientKeys: { $in: terms }
+  };
+
+  const [result] = await Recipe.aggregate([
+    { $match: match },
+    {
+      $addFields: {
+        // $literal: chuỗi người dùng nhập không bị hiểu thành tên trường ("$...")
+        matchCount: { $size: { $setIntersection: ["$ingredientKeys", { $literal: terms }] } },
+        ingredientTotal: { $size: "$ingredientKeys" }
+      }
+    },
+    { $addFields: { missingCount: { $subtract: ["$ingredientTotal", "$matchCount"] } } },
+    {
+      $facet: {
+        items: [
+          { $sort: { matchCount: -1, missingCount: 1, ...sort } },
+          { $skip: skip },
+          { $limit: limit }
+        ],
+        total: [{ $count: "count" }]
+      }
+    }
+  ]);
+
+  const items = await Recipe.populate(result.items, [
+    { path: "author", select: "name" },
+    { path: "category", select: "name" }
+  ]);
+
+  return { items, total: result.total[0]?.count ?? 0 };
+};
+
 const refId = (value) => (value ? String(value._id ?? value) : null);
 
 // Chỉ trả những trường cần thiết, không lộ titleKey/ingredientKeys
@@ -68,6 +131,11 @@ const formatRecipe = (recipe, { detail = true } = {}) => ({
   rejectionReason: recipe.rejectionReason,
   ratingAvg: recipe.ratingAvg,
   ratingCount: recipe.ratingCount,
+  // Chỉ có khi tìm theo nguyên liệu: số nguyên liệu khớp / tổng số nguyên liệu của món
+  ...(recipe.matchCount !== undefined && {
+    matchCount: recipe.matchCount,
+    ingredientTotal: recipe.ingredientTotal
+  }),
   createdAt: recipe.createdAt,
   updatedAt: recipe.updatedAt
 });
@@ -121,7 +189,7 @@ const populateRecipe = (recipe) =>
     { path: "category", select: "name" }
   ]);
 
-// GET /api/recipes?q=&category=&difficulty=&maxTime=&sort=&page=&limit=
+// GET /api/recipes?q=&ingredients=&category=&difficulty=&maxTime=&sort=&page=&limit=
 // Công khai: chỉ trả công thức đã được duyệt.
 export const listRecipes = asyncHandler(async (req, res) => {
   const { page, limit, skip } = parsePaging(req.query);
@@ -160,6 +228,23 @@ export const listRecipes = asyncHandler(async (req, res) => {
   const sortKey = queryString(req.query.sort) || "newest";
   if (!SORTS[sortKey]) {
     throw ApiError.badRequest(`Kiểu sắp xếp phải là một trong: ${Object.keys(SORTS).join(", ")}`);
+  }
+
+  const terms = parseIngredientTerms(req.query.ingredients);
+  if (terms.length > 0) {
+    const { items, total } = await searchByIngredients({
+      filter,
+      terms,
+      sort: SORTS[sortKey],
+      skip,
+      limit
+    });
+
+    return res.status(200).json({
+      success: true,
+      items: items.map((recipe) => formatRecipe(recipe, { detail: false })),
+      pagination: buildPagination(page, limit, total)
+    });
   }
 
   const [recipes, total] = await Promise.all([

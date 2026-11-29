@@ -35,6 +35,12 @@ function RecipeCard({ recipe, onFavoriteChange }) {
 
                 <p>{recipe.description}</p>
 
+                {recipe.matchCount !== undefined && (
+                    <p className="recipe-match">
+                        Khớp {recipe.matchCount}/{recipe.ingredientTotal} nguyên liệu
+                    </p>
+                )}
+
                 <p>
                     Thời gian: {recipe.time} phút ·{" "}
                     {recipe.difficulty}

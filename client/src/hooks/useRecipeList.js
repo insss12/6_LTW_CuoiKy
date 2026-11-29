@@ -4,9 +4,16 @@ import { getErrorMessage } from "../services/api";
 import { fetchRecipes } from "../services/recipeApi";
 
 // Danh sách công thức công khai, lọc và phân trang ở server.
-// filters: { q, category, difficulty, maxTime, sort } (category là _id loại món)
+// filters: { q, ingredients, category, difficulty, maxTime, sort } (category là _id loại món)
 function useRecipeList(filters = {}, { limit = 12 } = {}) {
-  const { q = "", category = "", difficulty = "", maxTime = "", sort = "" } = filters;
+  const {
+    q = "",
+    ingredients = "",
+    category = "",
+    difficulty = "",
+    maxTime = "",
+    sort = ""
+  } = filters;
 
   const [items, setItems] = useState([]);
   const [pagination, setPagination] = useState({ page: 0, totalPages: 0, total: 0 });
@@ -24,7 +31,7 @@ function useRecipeList(filters = {}, { limit = 12 } = {}) {
 
       try {
         const data = await fetchRecipes({
-          q, category, difficulty, maxTime, sort, page: 1, limit
+          q, ingredients, category, difficulty, maxTime, sort, page: 1, limit
         });
 
         if (active) {
@@ -48,7 +55,7 @@ function useRecipeList(filters = {}, { limit = 12 } = {}) {
     return () => {
       active = false;
     };
-  }, [q, category, difficulty, maxTime, sort, limit]);
+  }, [q, ingredients, category, difficulty, maxTime, sort, limit]);
 
   const hasMore = pagination.page < pagination.totalPages;
 
@@ -62,7 +69,7 @@ function useRecipeList(filters = {}, { limit = 12 } = {}) {
 
     try {
       const data = await fetchRecipes({
-        q, category, difficulty, maxTime, sort, page: pagination.page + 1, limit
+        q, ingredients, category, difficulty, maxTime, sort, page: pagination.page + 1, limit
       });
 
       setItems((current) => [...current, ...data.items]);
@@ -72,7 +79,7 @@ function useRecipeList(filters = {}, { limit = 12 } = {}) {
     } finally {
       setLoadingMore(false);
     }
-  }, [hasMore, loadingMore, q, category, difficulty, maxTime, sort, limit, pagination.page]);
+  }, [hasMore, loadingMore, q, ingredients, category, difficulty, maxTime, sort, limit, pagination.page]);
 
   return {
     items,
