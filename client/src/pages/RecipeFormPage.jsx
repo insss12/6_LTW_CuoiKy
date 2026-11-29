@@ -3,12 +3,17 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 
 import useAuth from "../hooks/useAuth";
 import useCategories from "../hooks/useCategories";
-import { ApiError, getErrorMessage } from "../services/api";
+import { ApiError, getErrorMessage, resolveImageUrl } from "../services/api";
 import {
   createRecipe,
   fetchRecipe,
-  updateRecipe
+  updateRecipe,
+  uploadRecipeImage
 } from "../services/recipeApi";
+
+// Khớp với giới hạn ở server (server vẫn kiểm tra lại)
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
 
 const initialForm = {
   title: "",
@@ -47,6 +52,7 @@ function RecipeFormPage() {
   const [notFound, setNotFound] = useState(false);
   const [loadingRecipe, setLoadingRecipe] = useState(Boolean(id));
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const isEditing = Boolean(id);
 
@@ -72,7 +78,7 @@ function RecipeFormPage() {
           title: recipe.title,
           description: recipe.description || "",
           category: recipe.categoryId,
-          image: recipe.image || "",
+          image: recipe.imagePath || "",
           prepTime: String(recipe.prepTime ?? 0),
           cookingTime: String(recipe.cookingTime ?? 0),
           difficulty: recipe.difficulty,
@@ -124,6 +130,56 @@ function RecipeFormPage() {
     }));
   }
 
+  // Chọn ảnh từ máy: kiểm tra nhanh rồi tải lên server, nhận về đường dẫn ảnh
+  async function handleImageFile(event) {
+    const input = event.target;
+    const file = input.files?.[0];
+
+    // Cho phép chọn lại đúng file đó lần sau
+    input.value = "";
+
+    if (!file) {
+      return;
+    }
+
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      setFieldErrors((previous) => ({
+        ...previous,
+        image: "Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP."
+      }));
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      setFieldErrors((previous) => ({
+        ...previous,
+        image: "Ảnh không được lớn hơn 2MB."
+      }));
+      return;
+    }
+
+    setUploadingImage(true);
+    setFieldErrors((previous) => ({ ...previous, image: "" }));
+
+    try {
+      const url = await uploadRecipeImage(token, file);
+
+      setForm((previous) => ({ ...previous, image: url }));
+    } catch (requestError) {
+      setFieldErrors((previous) => ({
+        ...previous,
+        image: getErrorMessage(requestError)
+      }));
+    } finally {
+      setUploadingImage(false);
+    }
+  }
+
+  function handleRemoveImage() {
+    setForm((previous) => ({ ...previous, image: "" }));
+    setFieldErrors((previous) => ({ ...previous, image: "" }));
+  }
+
   // Lỗi của một trường (từ kiểm tra ở client hoặc do server trả về)
   const errorOf = (field) => fieldErrors[field] || "";
 
@@ -144,8 +200,8 @@ function RecipeFormPage() {
       errors.category = "Vui lòng chọn danh mục.";
     }
 
-    if (form.image.trim() && !/^https?:\/\/\S+$/.test(form.image.trim())) {
-      errors.image = "Ảnh phải là đường dẫn bắt đầu bằng http:// hoặc https://.";
+    if (form.image.trim() && !/^(https?:\/\/\S+|\/uploads\/\S+)$/.test(form.image.trim())) {
+      errors.image = "Ảnh phải là ảnh đã tải lên hoặc đường dẫn http:// / https://.";
     }
 
     if (Number(form.prepTime) + Number(form.cookingTime) < 1) {
@@ -365,27 +421,51 @@ function addIngredient() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="image">Đường dẫn ảnh món ăn</label>
+          <label htmlFor="imageFile">Ảnh món ăn</label>
+
+          <input
+            id="imageFile"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleImageFile}
+            disabled={uploadingImage}
+          />
+
+          <small>
+            {uploadingImage
+              ? "Đang tải ảnh lên..."
+              : "Chọn ảnh JPG, PNG hoặc WEBP, tối đa 2MB."}
+          </small>
+
+          <label htmlFor="image">Hoặc dán đường dẫn ảnh</label>
 
           <input
             id="image"
             name="image"
-            type="url"
+            type="text"
+            inputMode="url"
             value={form.image}
             onChange={handleChange}
             placeholder="https://..."
             maxLength={500}
           />
 
-          <small>
-            Dán đường dẫn ảnh (http/https). Tải ảnh từ máy lên sẽ bổ sung ở bước upload.
-          </small>
-
           {showError("image")}
 
           {form.image.trim() && !errorOf("image") && (
             <div className="image-preview">
-              <img src={form.image.trim()} alt="Ảnh xem trước món ăn" />
+              <img
+                src={resolveImageUrl(form.image.trim())}
+                alt="Ảnh xem trước món ăn"
+              />
+
+              <button
+                type="button"
+                className="remove-row-button"
+                onClick={handleRemoveImage}
+              >
+                Xóa ảnh
+              </button>
             </div>
           )}
         </div>
@@ -619,7 +699,7 @@ function addIngredient() {
           <button
             type="submit"
             className="save-recipe-button"
-            disabled={submitting || loadingRecipe}
+            disabled={submitting || loadingRecipe || uploadingImage}
           >
             {submitting
               ? "Đang lưu..."

@@ -21,6 +21,17 @@ const errorHandler = (err, req, res, next) => { // eslint-disable-line no-unused
     message = `Giá trị không hợp lệ cho trường "${err.path}"`;
   }
 
+  // Lỗi upload file (multer): quá dung lượng, sai tên trường...
+  if (err.name === 'MulterError') {
+    statusCode = 400;
+    message =
+      err.code === 'LIMIT_FILE_SIZE'
+        ? 'Ảnh không được lớn hơn 2MB'
+        : err.code === 'LIMIT_UNEXPECTED_FILE'
+          ? 'Chỉ được tải lên 1 ảnh, đặt trong trường "image"'
+          : 'Không tải được file lên';
+  }
+
   // Trùng khóa unique (email, đánh giá lần 2, món yêu thích trùng...)
   if (err.code === 11000) {
     statusCode = 409;

@@ -12,6 +12,8 @@ import adminReviewRoutes from "./routes/adminReviewRoutes.js";
 import recipeRoutes from "./routes/recipeRoutes.js";
 import adminRecipeRoutes from "./routes/adminRecipeRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
+import { UPLOAD_ROOT } from "./middleware/upload.js";
 
 import notFound from "./middleware/notFound.js";
 import errorHandler from "./middleware/errorHandler.js";
@@ -52,6 +54,13 @@ app.use("/api/admin/reviews", adminReviewRoutes);
 // API công thức, loại món
 app.use("/api/recipes", recipeRoutes);
 app.use("/api/categories", categoryRoutes);
+
+// API tải ảnh lên, và phục vụ file ảnh đã tải (/uploads/...)
+app.use("/api/uploads", uploadRoutes);
+app.use("/uploads", express.static(UPLOAD_ROOT, {
+    maxAge: "7d",
+    setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff")
+}));
 
 // API kiểm duyệt công thức (Admin)
 app.use("/api/admin/recipes", adminRecipeRoutes);

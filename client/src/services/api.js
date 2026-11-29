@@ -53,3 +53,52 @@ export function getErrorMessage(error) {
 
   return error.message || "Có lỗi xảy ra, vui lòng thử lại.";
 }
+
+// Gốc của server (bỏ đuôi /api) để ghép đường dẫn file tĩnh như /uploads/...
+const FILE_BASE_URL = API_URL.replace(/\/api\/?$/, "");
+
+// Ảnh do server lưu có dạng "/uploads/..." nên cần ghép thêm địa chỉ server;
+// ảnh dán từ link ngoài (http/https) giữ nguyên.
+export function resolveImageUrl(src) {
+  if (!src) {
+    return "";
+  }
+
+  return src.startsWith("/uploads/") ? `${FILE_BASE_URL}${src}` : src;
+}
+
+// Gửi file (multipart/form-data). Không tự đặt Content-Type để trình duyệt thêm boundary.
+export async function apiUpload(path, formData, { token } = {}) {
+  const headers = {};
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  let response;
+
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      method: "POST",
+      headers,
+      body: formData
+    });
+  } catch {
+    throw new ApiError(
+      "Không kết nối được tới server. Hãy kiểm tra server đã chạy chưa.",
+      0
+    );
+  }
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new ApiError(
+      data.message || "Không tải được file lên, vui lòng thử lại.",
+      response.status,
+      data.details
+    );
+  }
+
+  return data;
+}

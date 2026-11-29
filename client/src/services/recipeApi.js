@@ -1,10 +1,13 @@
-import { apiRequest } from "./api";
+import { apiRequest, apiUpload, resolveImageUrl } from "./api";
 
 // Đổi dữ liệu server trả về sang dạng giao diện đang dùng:
 // category -> tên loại món (kèm categoryId), author -> tên tác giả (kèm authorId),
 // totalTime -> time (phút).
 export const mapRecipe = (recipe) => ({
   ...recipe,
+  // image: địa chỉ đầy đủ để hiển thị; imagePath: giá trị gốc lưu trong DB (dùng khi sửa)
+  image: resolveImageUrl(recipe.image),
+  imagePath: recipe.image || "",
   categoryId: recipe.category?.id || "",
   category: recipe.category?.name || "",
   authorId: recipe.author?.id || "",
@@ -55,6 +58,16 @@ export const updateRecipe = (token, id, body) =>
 
 export const deleteRecipe = (token, id) =>
   apiRequest(`/recipes/${encodeURIComponent(id)}`, { method: "DELETE", token });
+
+// Tải ảnh món ăn lên server, trả về đường dẫn dạng "/uploads/recipes/..."
+export const uploadRecipeImage = async (token, file) => {
+  const formData = new FormData();
+  formData.append("image", file);
+
+  const data = await apiUpload("/uploads/recipe-image", formData, { token });
+
+  return data.url;
+};
 
 // GET /api/categories
 export const fetchCategories = async () => {

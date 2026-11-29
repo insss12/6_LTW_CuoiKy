@@ -4,3 +4,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# File người dùng tải lên
+server/uploads/
