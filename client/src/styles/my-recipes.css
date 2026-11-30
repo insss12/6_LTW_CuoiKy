@@ -19,7 +19,7 @@
   align-items: center;
   gap: 15px;
   padding: 30px 25px;
-  background: #fff3e9;
+  background: var(--surface-soft);
   border: 1px solid #f0d8c5;
   border-radius: 8px;
 }
@@ -32,7 +32,7 @@
 
 .my-recipes-header p {
   margin: 0;
-  color: #666666;
+  color: var(--text-2);
   font-size: 15px;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .my-recipes-search span {
-  color: #777777;
+  color: var(--text-2);
   font-size: 14px;
 }
 
@@ -86,7 +86,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: white;
+  background: var(--surface);
   border: 1px solid #eadfd6;
   border-radius: 8px;
 }
@@ -104,7 +104,7 @@
   justify-content: center;
   align-items: center;
   color: #a65332;
-  background: #fff3e9;
+  background: var(--surface-soft);
   font-size: 14px;
 }
 
@@ -123,7 +123,7 @@
 
 .my-recipe-info p {
   margin: 0;
-  color: #666666;
+  color: var(--text-2);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -132,7 +132,7 @@
   align-self: flex-start;
   padding: 3px 10px;
   color: #a65332;
-  background: #fff3e9;
+  background: var(--surface-soft);
   border-radius: 20px;
   font-size: 12px;
 }
@@ -165,12 +165,12 @@
 
 .delete-button {
   color: #b3261e;
-  background: white;
+  background: var(--surface);
   border: 1px solid #b3261e;
 }
 
 .delete-button:hover:not(:disabled) {
-  background: #fdeceb;
+  background: var(--danger-bg);
 }
 
 .delete-button:disabled {
@@ -181,7 +181,7 @@
 .my-recipes-empty {
   padding: 50px 20px;
   text-align: center;
-  background: #fffaf6;
+  background: var(--surface-faint);
   border: 1px dashed #f0d8c5;
   border-radius: 8px;
 }
@@ -196,7 +196,7 @@
 
 .my-recipes-empty p {
   margin: 0 0 18px;
-  color: #666666;
+  color: var(--text-2);
 }
 
 /* ---------- Form đăng / sửa công thức ---------- */
@@ -218,12 +218,12 @@
 
 .recipe-form-header p {
   margin: 0;
-  color: #666666;
+  color: var(--text-2);
 }
 
 .recipe-form {
   padding: 25px;
-  background: white;
+  background: var(--surface);
   border: 1px solid #eadfd6;
   border-radius: 8px;
 }
@@ -242,7 +242,7 @@
 
 .recipe-form-note {
   margin: 8px 0 0;
-  color: #777777;
+  color: var(--text-2);
   font-size: 14px;
 }
 
@@ -252,7 +252,7 @@
   padding: 12px;
   border: 1px solid #cccccc;
   border-radius: 5px;
-  background: white;
+  background: var(--surface);
   font-size: 14px;
 }
 
@@ -269,7 +269,7 @@
 .recipe-form small {
   display: block;
   margin-top: 6px;
-  color: #888888;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -303,7 +303,7 @@
 .step-form-row {
   margin-top: 15px;
   padding: 15px;
-  background: #fffaf6;
+  background: var(--surface-faint);
   border: 1px solid #f0d8c5;
   border-radius: 7px;
 }
@@ -319,7 +319,7 @@
 .remove-row-button {
   padding: 8px 14px;
   color: #b3261e;
-  background: white;
+  background: var(--surface);
   border: 1px solid #b3261e;
   border-radius: 5px;
   font-size: 13px;
@@ -327,7 +327,7 @@
 
 .step-form-heading button:hover,
 .remove-row-button:hover {
-  background: #fdeceb;
+  background: var(--danger-bg);
 }
 
 .step-form-row textarea {
@@ -348,14 +348,14 @@
   margin-top: 15px;
   padding: 10px 16px;
   color: #d8754a;
-  background: white;
+  background: var(--surface);
   border: 1px dashed #d8754a;
   border-radius: 5px;
   font-size: 14px;
 }
 
 .add-row-button:hover {
-  background: #fff3e9;
+  background: var(--surface-soft);
 }
 
 .recipe-form-actions {
@@ -370,15 +370,15 @@
 
 .cancel-button {
   padding: 10px 18px;
-  color: #666666;
-  background: white;
+  color: var(--text-2);
+  background: var(--surface);
   border: 1px solid #cccccc;
   border-radius: 6px;
   font-size: 14px;
 }
 
 .cancel-button:hover {
-  background: #f6f6f6;
+  background: var(--surface-muted);
 }
 
 .recipe-form-actions .save-recipe-button:disabled {

@@ -76,7 +76,7 @@
 .simple-search button {
   padding: 9px 16px;
   color: #d8754a;
-  background: white;
+  background: var(--surface);
   border: 1px solid #d8754a;
   border-radius: 5px;
 }
@@ -99,7 +99,7 @@
 
 .simple-category-list button {
   padding: 9px 16px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 5px;
   color: var(--text);
@@ -139,7 +139,7 @@
 
 .simple-recipe-card {
   overflow: hidden;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 7px;
 }
@@ -213,4 +213,54 @@
   background: #d8754a;
   border: none;
   border-radius: 5px;
+}
+
+/* Bộ lọc độ khó / thời gian / sắp xếp */
+
+.recipe-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  color: var(--text);
+}
+
+.recipe-filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.recipe-filters select {
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+/* Ô tự nhập số phút khi chọn "Tùy chỉnh..." */
+
+.recipe-filters-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+
+.recipe-filters-custom input {
+  width: 80px;
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.recipe-filters-custom input:focus {
+  outline: none;
+  border-color: #d8754a;
 }

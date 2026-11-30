@@ -134,7 +134,7 @@
     min-height: 42px;
     padding: 9px 17px;
     color: var(--danger-text);
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 25px;
     font-size: 14px;
@@ -356,7 +356,7 @@
     min-height: 110px;
     padding: 13px;
     color: var(--text);
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border-soft);
     border-radius: 7px;
     font-family: inherit;
@@ -400,7 +400,7 @@
 
 .review-item {
     padding: 17px;
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border-soft);
     border-radius: 7px;
 }

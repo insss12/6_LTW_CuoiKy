@@ -147,7 +147,7 @@
     padding: 7px 16px;
     border: 1px solid #ecd2c2;
     border-radius: 999px;
-    background: #ffffff;
+    background: var(--surface);
     font-size: 13px;
     font-weight: 600;
     color: #c7663d;
@@ -186,7 +186,7 @@
     padding: 8px 14px;
     border: 1px solid #f0dccf;
     border-radius: 999px;
-    background: #ffffff;
+    background: var(--surface);
     font-size: 13px;
     font-weight: 600;
     line-height: 1.2;
