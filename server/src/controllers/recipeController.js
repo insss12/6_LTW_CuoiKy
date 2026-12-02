@@ -125,7 +125,11 @@ const formatRecipe = (recipe, { detail = true } = {}) => ({
   servings: recipe.servings,
   ingredients: recipe.ingredients.map(({ name, quantity, unit }) => ({ name, quantity, unit })),
   ...(detail && {
-    steps: recipe.steps.map(({ stepNumber, instruction }) => ({ stepNumber, instruction }))
+    steps: recipe.steps.map(({ stepNumber, instruction, timerMinutes }) => ({
+      stepNumber,
+      instruction,
+      timerMinutes: timerMinutes || 0
+    }))
   }),
   status: recipe.status,
   rejectionReason: recipe.rejectionReason,

@@ -557,3 +557,84 @@
         margin-left: 0;
     }
 }
+
+/* ---- Chế độ nấu từng bước và hẹn giờ ---- */
+.step-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: var(--color-surface-alt, #f3f0ea);
+}
+
+.cooking-start-button {
+  margin: 0 0 16px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cooking-mode {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 2px solid currentColor;
+  border-radius: 16px;
+}
+
+.cooking-mode-header,
+.cooking-mode-nav,
+.step-timer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cooking-mode progress {
+  width: 100%;
+}
+
+.cooking-mode-text {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.cooking-mode button,
+.step-timer button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.step-timer {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.step-timer-clock {
+  font-size: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-timer-clock.is-finished,
+.step-timer-done {
+  color: #c0392b;
+}
+
+.step-timer-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .step-timer-clock { font-size: 2.4rem; }
+  .cooking-mode-nav button { flex: 1; }
+}

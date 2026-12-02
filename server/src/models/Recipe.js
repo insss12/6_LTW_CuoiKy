@@ -17,7 +17,9 @@ const ingredientSchema = new mongoose.Schema(
 const stepSchema = new mongoose.Schema(
   {
     stepNumber: { type: Number, required: true, min: 1 },
-    instruction: { type: String, required: true, trim: true, maxlength: 1000 }
+    instruction: { type: String, required: true, trim: true, maxlength: 1000 },
+    // Thời gian hẹn giờ cho bước này (phút). 0 = bước không cần hẹn giờ
+    timerMinutes: { type: Number, min: 0, max: 1440, default: 0 }
   },
   { _id: false }
 );

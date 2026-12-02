@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import FavoriteButton from "../components/FavoriteButton";
+import CookingMode from "../components/CookingMode";
 import RecipeImage from "../components/RecipeImage";
 import ReviewSection from "../components/ReviewSection";
 import ServingsControl from "../components/ServingsControl";
@@ -25,6 +26,9 @@ import useRecipeViews from "../hooks/useRecipeViews";
 
 function RecipeDetailPage() {
     const { id } = useParams();
+
+    // Đang ở chế độ nấu từng bước (có hẹn giờ) hay xem danh sách bước
+    const [cooking, setCooking] = useState(false);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -350,6 +354,21 @@ function RecipeDetailPage() {
                             Thực hiện lần lượt theo hướng dẫn.
                         </p>
 
+                        {cooking ? (
+                            <CookingMode
+                                steps={recipe.steps}
+                                onClose={() => setCooking(false)}
+                            />
+                        ) : (
+                        <>
+                        <button
+                            type="button"
+                            className="cooking-start-button"
+                            onClick={() => setCooking(true)}
+                        >
+                            Bắt đầu nấu từng bước
+                        </button>
+
                         <div className="steps-list">
 
                             {recipe.steps.map(
@@ -364,12 +383,19 @@ function RecipeDetailPage() {
 
                                         <p>
                                             {RecipeFormatter.stepText(step)}
+                                            {step.timerMinutes > 0 && (
+                                                <span className="step-badge">
+                                                    ⏱ {step.timerMinutes} phút
+                                                </span>
+                                            )}
                                         </p>
                                     </article>
                                 )
                             )}
 
                         </div>
+                        </>
+                        )}
 
                     </section>
 

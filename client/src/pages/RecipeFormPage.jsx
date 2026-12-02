@@ -35,7 +35,8 @@ const initialForm = {
 
   steps: [
     {
-      instruction: ""
+      instruction: "",
+      timerMinutes: ""
     }
   ]
 };
@@ -95,7 +96,8 @@ function RecipeFormPage() {
             : initialForm.ingredients,
           steps: recipe.steps?.length
             ? recipe.steps.map((item) => ({
-                instruction: item.instruction || ""
+                instruction: item.instruction || "",
+                timerMinutes: item.timerMinutes ? String(item.timerMinutes) : ""
               }))
             : initialForm.steps
         });
@@ -258,7 +260,7 @@ function addIngredient() {
       ...previous,
       steps: [
         ...previous.steps,
-        { instruction: "" }
+        { instruction: "", timerMinutes: "" }
       ]
     }));
   }
@@ -269,6 +271,20 @@ function addIngredient() {
       steps: previous.steps.map((step, i) =>
         i === index
           ? { ...step, instruction: value }
+          : step
+      )
+    }));
+  }
+
+  function updateStepTimer(index, value) {
+    // Chỉ giữ chữ số để ô hẹn giờ luôn là số nguyên phút
+    const digits = value.replace(/\D/g, "").slice(0, 4);
+
+    setForm((previous) => ({
+      ...previous,
+      steps: previous.steps.map((step, i) =>
+        i === index
+          ? { ...step, timerMinutes: digits }
           : step
       )
     }));
@@ -315,7 +331,10 @@ function addIngredient() {
 
       steps: form.steps
         .filter((step) => step.instruction.trim() !== "")
-        .map((step) => ({ instruction: step.instruction.trim() }))
+        .map((step) => ({
+          instruction: step.instruction.trim(),
+          timerMinutes: Number(step.timerMinutes) || 0
+        }))
     };
 
     setSubmitting(true);
@@ -665,7 +684,21 @@ function addIngredient() {
               placeholder="Mô tả bước thực hiện..."
             />
 
+            <label className="step-timer-field">
+              Hẹn giờ (phút, để trống nếu không cần)
+              <input
+                type="text"
+                inputMode="numeric"
+                value={step.timerMinutes}
+                onChange={(event) =>
+                  updateStepTimer(index, event.target.value)
+                }
+                placeholder="Ví dụ: 15"
+              />
+            </label>
+
             {showError(`steps[${index}]`)}
+            {showError(`steps[${index}].timerMinutes`)}
 
           </div>
 

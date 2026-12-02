@@ -21,9 +21,9 @@ const recipes = [
       { name: "Nước mắm", quantity: "3", unit: "muỗng canh" }
     ],
     steps: [
-      { stepNumber: 1, instruction: "Luộc trứng, bóc vỏ. Thịt ba chỉ cắt miếng vuông, ướp hành tím, nước mắm và đường 20 phút." },
+      { stepNumber: 1, instruction: "Luộc trứng, bóc vỏ. Thịt ba chỉ cắt miếng vuông, ướp hành tím, nước mắm và đường 20 phút.", timerMinutes: 20 },
       { stepNumber: 2, instruction: "Thắng đường làm nước màu, cho thịt vào đảo đến khi săn lại." },
-      { stepNumber: 3, instruction: "Đổ nước dừa vào, cho trứng vào cùng, đun nhỏ lửa khoảng 45 phút đến khi nước sánh." }
+      { stepNumber: 3, instruction: "Đổ nước dừa vào, cho trứng vào cùng, đun nhỏ lửa khoảng 45 phút đến khi nước sánh.", timerMinutes: 45 }
     ],
     author: "Bếp Nhà",
     rating: 0,
@@ -52,8 +52,8 @@ const recipes = [
       { name: "Hành lá", quantity: "3", unit: "cây" }
     ],
     steps: [
-      { stepNumber: 1, instruction: "Làm sạch gà, luộc với gừng và hành tây nướng khoảng 40 phút, vớt gà ra ngâm nước đá." },
-      { stepNumber: 2, instruction: "Tiếp tục ninh nước dùng thêm 30 phút, nêm muối và nước mắm cho vừa ăn." },
+      { stepNumber: 1, instruction: "Làm sạch gà, luộc với gừng và hành tây nướng khoảng 40 phút, vớt gà ra ngâm nước đá.", timerMinutes: 40 },
+      { stepNumber: 2, instruction: "Tiếp tục ninh nước dùng thêm 30 phút, nêm muối và nước mắm cho vừa ăn.", timerMinutes: 30 },
       { stepNumber: 3, instruction: "Chần bánh phở, xếp thịt gà xé, chan nước dùng nóng và rắc hành lá." }
     ],
     author: "Bếp Nhà",
@@ -84,7 +84,7 @@ const recipes = [
     steps: [
       { stepNumber: 1, instruction: "Cắt đậu hũ thành miếng vừa ăn, chiên vàng các mặt." },
       { stepNumber: 2, instruction: "Xào cà chua băm nhuyễn với chút dầu đến khi mềm, nêm nước tương và đường." },
-      { stepNumber: 3, instruction: "Cho đậu hũ vào om 5 phút, rắc hành lá rồi tắt bếp." }
+      { stepNumber: 3, instruction: "Cho đậu hũ vào om 5 phút, rắc hành lá rồi tắt bếp.", timerMinutes: 5 }
     ],
     author: "Bếp Nhà",
     rating: 0,
@@ -174,7 +174,7 @@ const recipes = [
     ],
     steps: [
       { stepNumber: 1, instruction: "Ngâm đậu xanh 2 giờ, vo sạch rồi cho vào nồi cùng lá dứa." },
-      { stepNumber: 2, instruction: "Nấu nhỏ lửa khoảng 30 phút đến khi đậu nhuyễn, thêm đường khuấy tan." },
+      { stepNumber: 2, instruction: "Nấu nhỏ lửa khoảng 30 phút đến khi đậu nhuyễn, thêm đường khuấy tan.", timerMinutes: 30 },
       { stepNumber: 3, instruction: "Múc ra chén, rưới nước cốt dừa lên trên." }
     ],
     author: "Bếp Nhà",
@@ -235,7 +235,7 @@ const recipes = [
       { name: "Tiêu", quantity: "1", unit: "muỗng cà phê" }
     ],
     steps: [
-      { stepNumber: 1, instruction: "Cá cắt khúc, ướp nước mắm, đường, hành tím và tiêu khoảng 30 phút." },
+      { stepNumber: 1, instruction: "Cá cắt khúc, ướp nước mắm, đường, hành tím và tiêu khoảng 30 phút.", timerMinutes: 30 },
       { stepNumber: 2, instruction: "Thắng nước màu trong tộ, xếp cá vào, thêm chút nước." },
       { stepNumber: 3, instruction: "Kho nhỏ lửa đến khi nước sánh lại, rắc thêm tiêu và ớt." }
     ],

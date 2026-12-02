@@ -181,7 +181,17 @@ export const validateRecipeInput = (body) => {
         add(`steps[${index}]`, "Mỗi bước phải từ 1 đến 1000 ký tự");
       }
 
-      steps.push({ stepNumber: index + 1, instruction });
+      // Hẹn giờ (phút) không bắt buộc: để trống nghĩa là 0
+      const rawTimer = typeof item === "object" && item !== null ? item.timerMinutes : undefined;
+      const timerMinutes = readInt(rawTimer, {
+        field: `steps[${index}].timerMinutes`,
+        label: "Thời gian hẹn giờ",
+        min: 0,
+        max: 1440,
+        fallback: 0
+      });
+
+      steps.push({ stepNumber: index + 1, instruction, timerMinutes: timerMinutes ?? 0 });
     });
   }
 
