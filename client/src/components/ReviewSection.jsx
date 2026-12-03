@@ -129,7 +129,9 @@ function ReviewSection({ recipe, onChanged, onSummary }) {
             const result = await apiRequest(
                 `/reviews/${key}`,
                 {
-                    method: "POST",
+                    // Chưa đánh giá: POST (tạo mới). Đã đánh giá: PUT (sửa),
+                    // vì server chặn đánh giá lần 2 bằng POST.
+                    method: myReview ? "PUT" : "POST",
                     token,
                     body: {
                         rating,
@@ -140,7 +142,9 @@ function ReviewSection({ recipe, onChanged, onSummary }) {
 
             setMyReview(result.review);
             setMessage(
-                "Đã gửi nhận xét. Nội dung đang chờ Admin kiểm duyệt."
+                myReview
+                    ? "Đã cập nhật nhận xét. Nội dung đang chờ Admin kiểm duyệt."
+                    : "Đã gửi nhận xét. Nội dung đang chờ Admin kiểm duyệt."
             );
 
             await loadReviews();
@@ -149,6 +153,12 @@ function ReviewSection({ recipe, onChanged, onSummary }) {
                 onChanged();
             }
         } catch (requestError) {
+            // 409: tài khoản đã có đánh giá (ví dụ mở 2 tab), tải lại cho khớp server
+            if (requestError.status === 409) {
+                await loadReviews();
+            }
+
+            // Đặt sau loadReviews vì loadReviews tự xóa thông báo lỗi cũ
             setError(
                 requestError.message ||
                 "Không gửi được nhận xét."

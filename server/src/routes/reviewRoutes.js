@@ -4,7 +4,8 @@ import { Router } from "express";
 import {
     getPublicReviews,
     getMyReview,
-    saveReview,
+    createReview,
+    updateMyReview,
     deleteMyReview
 } from "../controllers/reviewController.js";
 
@@ -18,8 +19,11 @@ router.get("/:recipeKey", getPublicReviews);
 // Nhận xét của tài khoản hiện tại
 router.get("/:recipeKey/mine", protect, getMyReview);
 
-// Gửi hoặc cập nhật nhận xét
-router.post("/:recipeKey", protect, saveReview);
+// Gửi nhận xét lần đầu (đánh giá lần 2 bị chặn: 409)
+router.post("/:recipeKey", protect, createReview);
+
+// Sửa nhận xét của chính mình
+router.put("/:recipeKey", protect, updateMyReview);
 
 // Xóa nhận xét của chính mình
 router.delete("/:recipeKey", protect, deleteMyReview);

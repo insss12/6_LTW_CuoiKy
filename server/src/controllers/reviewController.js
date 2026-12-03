@@ -81,15 +81,12 @@ export const getMyReview = asyncHandler(async (req, res) => {
     });
 });
 
-// POST /api/reviews/:recipeKey
-// Tạo hoặc cập nhật nhận xét
-export const saveReview = asyncHandler(async (req, res) => {
-    const recipe = await resolveRecipe(req.params.recipeKey);
-
-    const rating = Number(req.body.rating);
+// Đọc và kiểm tra số sao + nhận xét gửi lên
+function parseReviewBody(body) {
+    const rating = Number(body?.rating);
     const comment =
-        typeof req.body.comment === "string"
-            ? req.body.comment.trim()
+        typeof body?.comment === "string"
+            ? body.comment.trim()
             : "";
 
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
@@ -102,8 +99,66 @@ export const saveReview = asyncHandler(async (req, res) => {
         );
     }
 
-    // Tài khoản chỉ có một nhận xét cho mỗi công thức (unique index user + recipe).
-    // Khi sửa, trạng thái sẽ quay về pending để Admin duyệt lại.
+    return { rating, comment };
+}
+
+// POST /api/reviews/:recipeKey
+// Mỗi tài khoản chỉ đánh giá một công thức MỘT lần: lần thứ hai bị chặn (409).
+// Muốn đổi nội dung thì dùng PUT.
+export const createReview = asyncHandler(async (req, res) => {
+    const recipe = await resolveRecipe(req.params.recipeKey);
+    const { rating, comment } = parseReviewBody(req.body);
+
+    const existing = await Review.exists({
+        user: req.user._id,
+        recipe: recipe._id
+    });
+
+    if (existing) {
+        throw ApiError.conflict(
+            "Bạn đã đánh giá món này rồi, không thể đánh giá lần 2"
+        );
+    }
+
+    let review;
+
+    try {
+        review = await Review.create({
+            user: req.user._id,
+            recipe: recipe._id,
+            rating,
+            comment
+        });
+    } catch (error) {
+        // Hai yêu cầu gửi cùng lúc: unique index (user + recipe) vẫn chặn được
+        if (error.code === 11000) {
+            throw ApiError.conflict(
+                "Bạn đã đánh giá món này rồi, không thể đánh giá lần 2"
+            );
+        }
+
+        throw error;
+    }
+
+    await review.populate("user", "name");
+
+    // Nhận xét mới ở trạng thái "chờ duyệt" nên chưa tính vào điểm trung bình
+    await refreshRecipeRating(recipe);
+
+    res.status(201).json({
+        success: true,
+        message: "Nhận xét đã gửi và đang chờ Admin kiểm duyệt",
+        review: formatReview({ ...review.toObject(), recipe })
+    });
+});
+
+// PUT /api/reviews/:recipeKey
+// Sửa nhận xét của chính mình (không phải đánh giá thêm lần nữa).
+// Sửa xong quay về "chờ duyệt" để Admin duyệt lại.
+export const updateMyReview = asyncHandler(async (req, res) => {
+    const recipe = await resolveRecipe(req.params.recipeKey);
+    const { rating, comment } = parseReviewBody(req.body);
+
     const review = await Review.findOneAndUpdate(
         {
             user: req.user._id,
@@ -120,18 +175,21 @@ export const saveReview = asyncHandler(async (req, res) => {
         },
         {
             returnDocument: "after",
-            upsert: true,
-            runValidators: true,
-            setDefaultsOnInsert: true
+            runValidators: true
         }
     ).populate("user", "name");
 
-    // Nhận xét quay về "chờ duyệt" nên không còn được tính vào điểm trung bình
+    if (!review) {
+        throw ApiError.notFound(
+            "Bạn chưa đánh giá món này, hãy gửi đánh giá trước"
+        );
+    }
+
     await refreshRecipeRating(recipe);
 
     res.status(200).json({
         success: true,
-        message: "Nhận xét đã gửi và đang chờ Admin kiểm duyệt",
+        message: "Nhận xét đã cập nhật và đang chờ Admin kiểm duyệt",
         review: formatReview({ ...review.toObject(), recipe })
     });
 });
