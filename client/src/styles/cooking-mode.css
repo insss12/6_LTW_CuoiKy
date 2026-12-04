@@ -1,0 +1,302 @@
+
+.cooking-mode {
+    margin-top: 34px;
+    padding: 26px;
+    border: 1px solid var(--border, #e7dfd7);
+    border-radius: 14px;
+    background: var(--surface, #fff);
+    color: var(--text, #282522);
+}
+
+.cooking-mode-heading,
+.cooking-mode-timer-top,
+.cooking-mode-step-actions,
+.cooking-mode-timer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cooking-mode-eyebrow,
+.cooking-mode-step-caption {
+    display: block;
+    color: var(--text-muted, #82786f);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.cooking-mode-heading h2 {
+    margin: 7px 0;
+    color: var(--text, #282522);
+    font-size: 23px;
+}
+
+.cooking-mode-heading p {
+    margin: 0;
+    color: var(--text-muted, #82786f);
+    line-height: 1.6;
+}
+
+.cooking-mode-progress-label {
+    flex: 0 0 auto;
+    color: var(--accent-text, #a84f2f);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cooking-mode-progress-track {
+    overflow: hidden;
+    height: 7px;
+    margin: 20px 0;
+    border-radius: 99px;
+    background: var(--surface-soft, #f0eae4);
+}
+
+.cooking-mode-progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent, #d8754a);
+    transition: width .2s ease;
+}
+
+.cooking-mode-current-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 22px;
+    border-radius: 12px;
+    background: var(--surface-soft, #f8f4ef);
+}
+
+.cooking-mode-step-number {
+    color: var(--accent-text, #a84f2f);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.cooking-mode-current-step p {
+    margin: 8px 0 0;
+    color: var(--text, #282522);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.cooking-mode-timer {
+    margin-top: 18px;
+    padding: 22px;
+    border: 1px solid var(--border, #e7dfd7);
+    border-radius: 12px;
+}
+
+.cooking-mode-timer-top h3 {
+    margin: 4px 0 0;
+    font-size: clamp(34px, 6vw, 48px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+}
+
+.cooking-mode-timer-status {
+    padding: 7px 11px;
+    border-radius: 99px;
+    background: var(--surface-soft, #f0eae4);
+    color: var(--text-muted, #82786f);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cooking-mode-timer-status.is-running {
+    background: #e6f4eb;
+    color: #23633c;
+}
+
+.cooking-mode-suggestion {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--accent, #d8754a);
+    border-radius: 5px;
+    background: var(--surface-soft, #f8f4ef);
+    color: var(--text, #282522);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cooking-mode-time-inputs {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.cooking-mode-time-inputs label {
+    display: grid;
+    gap: 6px;
+    color: var(--text-muted, #82786f);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cooking-mode-time-inputs input {
+    width: 110px;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #d9d1c8);
+    border-radius: 8px;
+    background: var(--surface, #fff);
+    color: var(--text, #282522);
+    font: inherit;
+    font-size: 15px;
+}
+
+.cooking-mode-timer-actions,
+.cooking-mode-step-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.cooking-mode-timer-actions button,
+.cooking-mode-step-actions button {
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--accent, #d8754a);
+    border-radius: 8px;
+    background: var(--accent, #d8754a);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cooking-mode-timer-actions button.is-secondary,
+.cooking-mode-step-actions button.is-secondary {
+    border-color: var(--border, #d9d1c8);
+    background: var(--surface, #fff);
+    color: var(--text, #282522);
+}
+
+.cooking-mode-timer-actions button.is-quiet {
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-muted, #82786f);
+}
+
+.cooking-mode-step-actions button.is-completed {
+    border-color: #398556;
+    background: #398556;
+    color: #fff;
+}
+
+.cooking-mode-timer-actions button:disabled,
+.cooking-mode-step-actions button:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.cooking-mode-message {
+    margin: 13px 0 0;
+    color: var(--accent-text, #a84f2f);
+    font-size: 13px;
+}
+
+.cooking-mode-message.is-error {
+    color: #b42318;
+}
+
+.cooking-mode-step-actions {
+    margin-top: 18px;
+}
+
+.cooking-mode-step-list {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cooking-mode-step-list button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border, #e7dfd7);
+    border-radius: 8px;
+    background: var(--surface, #fff);
+    color: var(--text-muted, #82786f);
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cooking-mode-step-list button > span:first-child {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface-soft, #f0eae4);
+    font-weight: 700;
+}
+
+.cooking-mode-step-list button.is-active {
+    border-color: var(--accent, #d8754a);
+    color: var(--text, #282522);
+}
+
+.cooking-mode-step-list button.is-completed > span:first-child {
+    background: #e6f4eb;
+    color: #23633c;
+}
+
+.cooking-mode-step-list-content {
+    display: grid;
+    flex: 1;
+    gap: 3px;
+}
+
+.cooking-mode-step-list-content small {
+    color: var(--accent-text, #a84f2f);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cooking-mode-check {
+    color: #23633c;
+    font-weight: 800;
+}
+
+@media (max-width: 600px) {
+    .cooking-mode {
+        padding: 17px;
+    }
+
+    .cooking-mode-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cooking-mode-current-step,
+    .cooking-mode-timer {
+        padding: 16px;
+    }
+
+    .cooking-mode-step-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cooking-mode-step-actions button:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .cooking-mode-step-actions button {
+        width: 100%;
+    }
+}

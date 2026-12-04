@@ -13,13 +13,10 @@ import { protect, optionalAuth } from "../middleware/auth.js";
 
 const router = Router();
 
-// Danh sách công khai (chỉ món đã duyệt), có lọc và phân trang
 router.get("/", listRecipes);
 
-// Đặt /mine trước /:id để không bị hiểu nhầm "mine" là một id
 router.get("/mine", protect, getMyRecipes);
 
-// Chi tiết: khách xem được món đã duyệt; chủ sở hữu/Admin xem được cả món chưa duyệt
 router.get("/:id", optionalAuth, getRecipe);
 
 router.post("/", protect, createRecipe);

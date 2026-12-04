@@ -10,28 +10,10 @@ import {
   updateRecipe,
   uploadRecipeImage
 } from "../services/recipeApi";
+import "../styles/step-suggested-time.css";
 
-// Khớp với giới hạn ở server (server vẫn kiểm tra lại)
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
-
-// Mỗi dòng nguyên liệu/bước có rowId riêng (chỉ dùng làm key, không gửi lên server)
-// để khi xóa hoặc thêm dòng, React không bị lẫn dữ liệu giữa các dòng.
-let rowCounter = 0;
-const nextRowId = () => `row-${++rowCounter}`;
-
-const createIngredient = (item = {}) => ({
-  rowId: nextRowId(),
-  name: item.name ?? "",
-  quantity: item.quantity ?? "",
-  unit: item.unit ?? ""
-});
-
-const createStep = (item = {}) => ({
-  rowId: nextRowId(),
-  instruction: item.instruction ?? "",
-  timerMinutes: item.timerMinutes ?? ""
-});
 
 const initialForm = {
   title: "",
@@ -42,10 +24,19 @@ const initialForm = {
   cookingTime: "20",
   difficulty: "Dễ",
   servings: "2",
-
-  ingredients: [createIngredient()],
-
-  steps: [createStep()]
+  ingredients: [
+    {
+      name: "",
+      quantity: "",
+      unit: ""
+    }
+  ],
+  steps: [
+    {
+      instruction: "",
+      durationMinutes: "0"
+    }
+  ]
 };
 
 function RecipeFormPage() {
@@ -64,7 +55,6 @@ function RecipeFormPage() {
 
   const isEditing = Boolean(id);
 
-  // Sửa công thức: lấy dữ liệu hiện tại từ server (server kiểm tra quyền sở hữu)
   useEffect(() => {
     if (!id || authLoading) {
       return;
@@ -92,29 +82,28 @@ function RecipeFormPage() {
           difficulty: recipe.difficulty,
           servings: String(recipe.servings),
           ingredients: recipe.ingredients?.length
-            ? recipe.ingredients.map((item) =>
-                createIngredient({
-                  name: item.name || "",
-                  quantity:
-                    item.quantity === null || item.quantity === undefined
-                      ? ""
-                      : String(item.quantity),
-                  unit: item.unit || ""
-                })
-              )
+            ? recipe.ingredients.map((item) => ({
+                name: item.name || "",
+                quantity:
+                  item.quantity === null || item.quantity === undefined
+                    ? ""
+                    : String(item.quantity),
+                unit: item.unit || ""
+              }))
             : initialForm.ingredients,
           steps: recipe.steps?.length
-            ? recipe.steps.map((item) =>
-                createStep({
-                  instruction: item.instruction || "",
-                  timerMinutes: item.timerMinutes ? String(item.timerMinutes) : ""
-                })
-              )
+            ? recipe.steps.map((item) => ({
+                instruction: item.instruction || "",
+                durationMinutes: String(item.durationMinutes ?? 0)
+              }))
             : initialForm.steps
         });
       } catch (requestError) {
         if (active) {
-          if (requestError instanceof ApiError && requestError.status !== 404) {
+          if (
+            requestError instanceof ApiError &&
+            requestError.status !== 404
+          ) {
             setMessage(getErrorMessage(requestError));
           } else {
             setNotFound(true);
@@ -143,12 +132,10 @@ function RecipeFormPage() {
     }));
   }
 
-  // Chọn ảnh từ máy: kiểm tra nhanh rồi tải lên server, nhận về đường dẫn ảnh
   async function handleImageFile(event) {
     const input = event.target;
     const file = input.files?.[0];
 
-    // Cho phép chọn lại đúng file đó lần sau
     input.value = "";
 
     if (!file) {
@@ -172,12 +159,18 @@ function RecipeFormPage() {
     }
 
     setUploadingImage(true);
-    setFieldErrors((previous) => ({ ...previous, image: "" }));
+    setFieldErrors((previous) => ({
+      ...previous,
+      image: ""
+    }));
 
     try {
       const url = await uploadRecipeImage(token, file);
 
-      setForm((previous) => ({ ...previous, image: url }));
+      setForm((previous) => ({
+        ...previous,
+        image: url
+      }));
     } catch (requestError) {
       setFieldErrors((previous) => ({
         ...previous,
@@ -189,19 +182,26 @@ function RecipeFormPage() {
   }
 
   function handleRemoveImage() {
-    setForm((previous) => ({ ...previous, image: "" }));
-    setFieldErrors((previous) => ({ ...previous, image: "" }));
+    setForm((previous) => ({
+      ...previous,
+      image: ""
+    }));
+
+    setFieldErrors((previous) => ({
+      ...previous,
+      image: ""
+    }));
   }
 
-  // Lỗi của một trường (từ kiểm tra ở client hoặc do server trả về)
   const errorOf = (field) => fieldErrors[field] || "";
 
   const showError = (field) =>
     errorOf(field) ? (
-      <p className="form-message" role="alert">{errorOf(field)}</p>
+      <p className="form-message" role="alert">
+        {errorOf(field)}
+      </p>
     ) : null;
 
-  // Kiểm tra nhanh ở client để báo lỗi ngay; server vẫn kiểm tra lại đầy đủ
   function validateForm() {
     const errors = {};
 
@@ -213,12 +213,17 @@ function RecipeFormPage() {
       errors.category = "Vui lòng chọn danh mục.";
     }
 
-    if (form.image.trim() && !/^(https?:\/\/\S+|\/uploads\/\S+)$/.test(form.image.trim())) {
-      errors.image = "Ảnh phải là ảnh đã tải lên hoặc đường dẫn http:// / https://.";
+    if (
+      form.image.trim() &&
+      !/^(https?:\/\/\S+|\/uploads\/\S+)$/.test(form.image.trim())
+    ) {
+      errors.image =
+        "Ảnh phải là ảnh đã tải lên hoặc đường dẫn http:// / https://.";
     }
 
     if (Number(form.prepTime) + Number(form.cookingTime) < 1) {
-      errors.cookingTime = "Tổng thời gian chuẩn bị và nấu phải lớn hơn 0.";
+      errors.cookingTime =
+        "Tổng thời gian chuẩn bị và nấu phải lớn hơn 0.";
     }
 
     if (!form.ingredients.some((item) => item.name.trim() !== "")) {
@@ -229,15 +234,35 @@ function RecipeFormPage() {
       errors.steps = "Vui lòng nhập ít nhất một bước nấu.";
     }
 
+    form.steps.forEach((step, index) => {
+      const duration =
+        step.durationMinutes === ""
+          ? 0
+          : Number(step.durationMinutes);
+
+      if (
+        !Number.isInteger(duration) ||
+        duration < 0 ||
+        duration > 1440
+      ) {
+        errors[`steps[${index}].durationMinutes`] =
+          "Thời gian phải là số nguyên từ 0 đến 1440 phút.";
+      }
+    });
+
     return errors;
   }
 
-function addIngredient() {
+  function addIngredient() {
     setForm((previous) => ({
       ...previous,
       ingredients: [
         ...previous.ingredients,
-        createIngredient()
+        {
+          name: "",
+          quantity: "",
+          unit: ""
+        }
       ]
     }));
   }
@@ -256,9 +281,10 @@ function addIngredient() {
   function removeIngredient(index) {
     setForm((previous) => ({
       ...previous,
-      ingredients: previous.ingredients.length > 1
-        ? previous.ingredients.filter((item, i) => i !== index)
-        : previous.ingredients
+      ingredients:
+        previous.ingredients.length > 1
+          ? previous.ingredients.filter((item, i) => i !== index)
+          : previous.ingredients
     }));
   }
 
@@ -267,31 +293,20 @@ function addIngredient() {
       ...previous,
       steps: [
         ...previous.steps,
-        createStep()
+        {
+          instruction: "",
+          durationMinutes: "0"
+        }
       ]
     }));
   }
 
-  function updateStep(index, value) {
+  function updateStep(index, field, value) {
     setForm((previous) => ({
       ...previous,
       steps: previous.steps.map((step, i) =>
         i === index
-          ? { ...step, instruction: value }
-          : step
-      )
-    }));
-  }
-
-  function updateStepTimer(index, value) {
-    // Chỉ giữ chữ số để ô hẹn giờ luôn là số nguyên phút
-    const digits = value.replace(/\D/g, "").slice(0, 4);
-
-    setForm((previous) => ({
-      ...previous,
-      steps: previous.steps.map((step, i) =>
-        i === index
-          ? { ...step, timerMinutes: digits }
+          ? { ...step, [field]: value }
           : step
       )
     }));
@@ -300,9 +315,10 @@ function addIngredient() {
   function removeStep(index) {
     setForm((previous) => ({
       ...previous,
-      steps: previous.steps.length > 1
-        ? previous.steps.filter((step, i) => i !== index)
-        : previous.steps
+      steps:
+        previous.steps.length > 1
+          ? previous.steps.filter((step, i) => i !== index)
+          : previous.steps
     }));
   }
 
@@ -327,7 +343,6 @@ function addIngredient() {
       cookingTime: Number(form.cookingTime),
       difficulty: form.difficulty,
       servings: Number(form.servings),
-
       ingredients: form.ingredients
         .filter((item) => item.name.trim() !== "")
         .map((item) => ({
@@ -335,12 +350,11 @@ function addIngredient() {
           quantity: item.quantity.trim(),
           unit: item.unit.trim()
         })),
-
       steps: form.steps
         .filter((step) => step.instruction.trim() !== "")
         .map((step) => ({
           instruction: step.instruction.trim(),
-          timerMinutes: Number(step.timerMinutes) || 0
+          durationMinutes: Number(step.durationMinutes || 0)
         }))
     };
 
@@ -352,11 +366,15 @@ function addIngredient() {
         : await createRecipe(token, payload);
 
       navigate("/cong-thuc-cua-toi", {
-        state: { message: result.message }
+        state: {
+          message: result.message
+        }
       });
     } catch (requestError) {
-      // Gắn lỗi do server trả về vào đúng trường
-      if (requestError instanceof ApiError && Array.isArray(requestError.details)) {
+      if (
+        requestError instanceof ApiError &&
+        Array.isArray(requestError.details)
+      ) {
         const serverErrors = {};
 
         requestError.details.forEach(({ field, message: text }) => {
@@ -393,9 +411,7 @@ function addIngredient() {
 
   return (
     <div className="recipe-form-page">
-
       <div className="recipe-form-header">
-
         <Link to="/cong-thuc-cua-toi">
           ← Quay lại
         </Link>
@@ -407,14 +423,12 @@ function addIngredient() {
         <p>
           Chia sẻ công thức nấu ăn của bạn với mọi người.
         </p>
-
       </div>
 
       <form
         className="recipe-form"
         onSubmit={handleSubmit}
       >
-
         <h2>1. Thông tin món ăn</h2>
 
         <div className="form-group">
@@ -463,7 +477,9 @@ function addIngredient() {
               : "Chọn ảnh JPG, PNG hoặc WEBP, tối đa 2MB."}
           </small>
 
-          <label htmlFor="image">Hoặc dán đường dẫn ảnh</label>
+          <label htmlFor="image">
+            Hoặc dán đường dẫn ảnh
+          </label>
 
           <input
             id="image"
@@ -497,7 +513,6 @@ function addIngredient() {
         </div>
 
         <div className="form-row">
-
           <div className="form-group">
             <label htmlFor="category">Danh mục *</label>
 
@@ -533,13 +548,13 @@ function addIngredient() {
               <option value="Khó">Khó</option>
             </select>
           </div>
-
         </div>
 
         <div className="form-row">
-
           <div className="form-group">
-            <label htmlFor="prepTime">Thời gian chuẩn bị (phút)</label>
+            <label htmlFor="prepTime">
+              Thời gian chuẩn bị (phút)
+            </label>
 
             <input
               id="prepTime"
@@ -552,7 +567,9 @@ function addIngredient() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="cookingTime">Thời gian nấu (phút)</label>
+            <label htmlFor="cookingTime">
+              Thời gian nấu (phút)
+            </label>
 
             <input
               id="cookingTime"
@@ -578,7 +595,6 @@ function addIngredient() {
               onChange={handleChange}
             />
           </div>
-
         </div>
 
         <h2>2. Nguyên liệu</h2>
@@ -588,12 +604,10 @@ function addIngredient() {
         </p>
 
         {form.ingredients.map((item, index) => (
-
           <div
             className="dynamic-form-row ingredient-row"
-            key={item.rowId}
+            key={index}
           >
-
             <div className="form-group">
               <label>Tên nguyên liệu {index + 1}</label>
 
@@ -641,11 +655,16 @@ function addIngredient() {
               Xóa
             </button>
 
-            {[`ingredients[${index}].name`, `ingredients[${index}].quantity`, `ingredients[${index}].unit`]
-              .map((field) => showError(field))}
-
+            {[
+              `ingredients[${index}].name`,
+              `ingredients[${index}].quantity`,
+              `ingredients[${index}].unit`
+            ].map((field) => (
+              <div key={field}>
+                {showError(field)}
+              </div>
+            ))}
           </div>
-
         ))}
 
         {showError("ingredients")}
@@ -661,16 +680,14 @@ function addIngredient() {
         <h2>3. Các bước thực hiện</h2>
 
         <p className="recipe-form-note">
-          Mô tả lần lượt từng bước nấu món ăn.
+          Mô tả lần lượt từng bước nấu và nhập thời gian gợi ý.
         </p>
 
         {form.steps.map((step, index) => (
-
           <div
             className="step-form-row"
-            key={step.rowId}
+            key={index}
           >
-
             <div className="step-form-heading">
               <strong>Bước {index + 1}</strong>
 
@@ -686,29 +703,41 @@ function addIngredient() {
               rows="3"
               value={step.instruction}
               onChange={(event) =>
-                updateStep(index, event.target.value)
+                updateStep(index, "instruction", event.target.value)
               }
               placeholder="Mô tả bước thực hiện..."
             />
 
-            <label className="step-timer-field">
-              Hẹn giờ (phút, để trống nếu không cần)
-              <input
-                type="text"
-                inputMode="numeric"
-                value={step.timerMinutes}
-                onChange={(event) =>
-                  updateStepTimer(index, event.target.value)
-                }
-                placeholder="Ví dụ: 15"
-              />
-            </label>
-
             {showError(`steps[${index}]`)}
-            {showError(`steps[${index}].timerMinutes`)}
 
+            <div className="step-suggested-time">
+              <label htmlFor={`step-duration-${index}`}>
+                Thời gian gợi ý (phút)
+              </label>
+
+              <input
+                id={`step-duration-${index}`}
+                type="number"
+                min="0"
+                max="1440"
+                step="1"
+                value={step.durationMinutes}
+                onChange={(event) =>
+                  updateStep(
+                    index,
+                    "durationMinutes",
+                    event.target.value
+                  )
+                }
+              />
+
+              <small>
+                Để 0 nếu bước này không cần hẹn giờ.
+              </small>
+
+              {showError(`steps[${index}].durationMinutes`)}
+            </div>
           </div>
-
         ))}
 
         {showError("steps")}
@@ -728,7 +757,6 @@ function addIngredient() {
         )}
 
         <div className="recipe-form-actions">
-
           <Link
             to="/cong-thuc-cua-toi"
             className="cancel-button"
@@ -739,7 +767,11 @@ function addIngredient() {
           <button
             type="submit"
             className="save-recipe-button"
-            disabled={submitting || loadingRecipe || uploadingImage}
+            disabled={
+              submitting ||
+              loadingRecipe ||
+              uploadingImage
+            }
           >
             {submitting
               ? "Đang lưu..."
@@ -747,11 +779,8 @@ function addIngredient() {
                 ? "Lưu thay đổi"
                 : "Đăng công thức"}
           </button>
-
         </div>
-
       </form>
-
     </div>
   );
 }

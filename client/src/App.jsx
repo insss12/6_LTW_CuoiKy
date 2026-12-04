@@ -19,7 +19,6 @@ import AdminCommentsPage from "./pages/AdminCommentsPage";
 import AdminRecipesPage from "./pages/AdminRecipesPage";
 import AdminStatsPage from "./pages/AdminStatsPage";
 
-
 function App() {
   return (
     <Routes>

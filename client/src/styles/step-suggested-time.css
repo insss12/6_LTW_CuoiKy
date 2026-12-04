@@ -1,0 +1,43 @@
+
+.step-suggested-time {
+    display: grid;
+    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 12px;
+}
+
+.step-suggested-time label {
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.step-suggested-time input {
+    width: 100%;
+    max-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.step-suggested-time small,
+.step-suggested-time .form-message {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .step-suggested-time {
+        grid-template-columns: 1fr;
+    }
+
+    .step-suggested-time input {
+        max-width: none;
+    }
+}

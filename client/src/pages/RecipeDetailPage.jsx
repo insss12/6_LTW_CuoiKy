@@ -7,11 +7,11 @@ import {
 } from "react-router-dom";
 
 import FavoriteButton from "../components/FavoriteButton";
-import CookingMode from "../components/CookingMode";
 import RecipeImage from "../components/RecipeImage";
 import ReviewSection from "../components/ReviewSection";
 import ServingsControl from "../components/ServingsControl";
 import StarRating from "../components/StarRating";
+import CookingMode from "../components/CookingMode";
 
 import "../styles/detail.css";
 import "../styles/Community.css";
@@ -27,9 +27,6 @@ import useRecipeViews from "../hooks/useRecipeViews";
 function RecipeDetailPage() {
     const { id } = useParams();
 
-    // Đang ở chế độ nấu từng bước (có hẹn giờ) hay xem danh sách bước
-    const [cooking, setCooking] = useState(false);
-
     const navigate = useNavigate();
     const location = useLocation();
     const { token, loading: authLoading } = useAuth();
@@ -37,15 +34,13 @@ function RecipeDetailPage() {
     const [recipe, setRecipe] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [summary, setSummary] = useState({
+        average: 0,
+        count: 0
+    });
 
-    // Điểm trung bình: lấy từ công thức, sau đó được ReviewSection cập nhật
-    const [summary, setSummary] = useState({ average: 0, count: 0 });
-
-    // Số người ăn đang chọn (null = dùng khẩu phần gốc của công thức)
     const [servings, setServings] = useState(null);
 
-    // Lấy công thức từ server (đợi AuthContext khôi phục đăng nhập xong để
-    // chủ món/Admin xem được món chưa duyệt)
     useEffect(() => {
         if (authLoading) {
             return;
@@ -62,6 +57,7 @@ function RecipeDetailPage() {
 
                 if (active) {
                     setRecipe(data);
+
                     setSummary({
                         average: data.ratingAvg || 0,
                         count: data.ratingCount || 0
@@ -70,8 +66,10 @@ function RecipeDetailPage() {
             } catch (requestError) {
                 if (active) {
                     setRecipe(null);
+
                     setError(
-                        requestError instanceof ApiError && requestError.status === 404
+                        requestError instanceof ApiError &&
+                        requestError.status === 404
                             ? ""
                             : getErrorMessage(requestError)
                     );
@@ -90,7 +88,6 @@ function RecipeDetailPage() {
         };
     }, [id, token, authLoading]);
 
-    // Sang công thức khác thì quay về khẩu phần gốc
     useEffect(() => {
         setServings(null);
     }, [recipe?.id]);
@@ -98,7 +95,6 @@ function RecipeDetailPage() {
     const baseServings = recipe?.servings || 1;
     const currentServings = servings ?? baseServings;
 
-    // Lượng nguyên liệu tính lại theo số người đang chọn
     const scaledIngredients = useMemo(
         () =>
             recipe
@@ -111,7 +107,6 @@ function RecipeDetailPage() {
         [recipe, baseServings, currentServings]
     );
 
-    // Chỉ món đã duyệt mới có lượt xem, tim và đánh giá
     const isApproved = recipe?.status === "approved";
 
     const { views } = useRecipeViews(
@@ -354,21 +349,6 @@ function RecipeDetailPage() {
                             Thực hiện lần lượt theo hướng dẫn.
                         </p>
 
-                        {cooking ? (
-                            <CookingMode
-                                steps={recipe.steps}
-                                onClose={() => setCooking(false)}
-                            />
-                        ) : (
-                        <>
-                        <button
-                            type="button"
-                            className="cooking-start-button"
-                            onClick={() => setCooking(true)}
-                        >
-                            Bắt đầu nấu từng bước
-                        </button>
-
                         <div className="steps-list">
 
                             {recipe.steps.map(
@@ -383,23 +363,21 @@ function RecipeDetailPage() {
 
                                         <p>
                                             {RecipeFormatter.stepText(step)}
-                                            {step.timerMinutes > 0 && (
-                                                <span className="step-badge">
-                                                    ⏱ {step.timerMinutes} phút
-                                                </span>
-                                            )}
                                         </p>
                                     </article>
                                 )
                             )}
 
                         </div>
-                        </>
-                        )}
 
                     </section>
 
                 </div>
+
+                <CookingMode
+                    key={recipe.id}
+                    steps={recipe.steps}
+                />
 
                 {isApproved && (
                     <ReviewSection
