@@ -21,7 +21,7 @@ const STATUS_LABELS = {
 function AdminReviewsPage() {
     const { token } = useAuth();
 
-    const [status, setStatus] = useState("pending");
+    const [status, setStatus] = useState("approved");
     const [reviews, setReviews] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");

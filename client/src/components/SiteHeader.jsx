@@ -63,6 +63,14 @@ function SiteHeader() {
           >
             Công thức của tôi
           </NavLink>
+                    <NavLink
+            to="/thuc-don-tuan"
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Thực đơn tuần
+          </NavLink>
 
           {user?.role === "admin" && (
             <NavLink

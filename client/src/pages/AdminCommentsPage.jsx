@@ -13,7 +13,7 @@ const STATUS_LABELS = {
 function AdminCommentsPage() {
   const { token } = useAuth();
   const [comments, setComments] = useState([]);
-  const [status, setStatus] = useState("pending");
+  const [status, setStatus] = useState("approved");
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [workingId, setWorkingId] = useState("");

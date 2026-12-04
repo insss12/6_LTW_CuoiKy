@@ -32,8 +32,10 @@ const reviewSchema = new mongoose.Schema(
 
         status: {
             type: String,
+            // Hậu kiểm: nhận xét hiện ngay và tính vào điểm sao; Admin ẩn nếu vi phạm.
+            // ("pending" chỉ còn để đọc dữ liệu cũ)
             enum: ["pending", "approved", "hidden"],
-            default: "pending"
+            default: "approved"
         },
 
         moderatedBy: {

@@ -62,8 +62,6 @@ app.use("/api/auth", authRoutes);
 app.use("/api/views", viewRoutes);
 
 app.use("/api/favorites", favoriteRoutes);
-// Đường dẫn cũ, tạm giữ cho client hiện tại (xóa khi client chuyển sang /api/favorites)
-app.use("/api/likes", favoriteRoutes);
 
 app.use("/api/reviews", reviewRoutes);
 

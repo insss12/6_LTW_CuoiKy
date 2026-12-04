@@ -143,8 +143,8 @@ function ReviewSection({ recipe, onChanged, onSummary }) {
             setMyReview(result.review);
             setMessage(
                 myReview
-                    ? "Đã cập nhật nhận xét. Nội dung đang chờ Admin kiểm duyệt."
-                    : "Đã gửi nhận xét. Nội dung đang chờ Admin kiểm duyệt."
+                    ? "Đã cập nhật đánh giá của bạn."
+                    : "Đã gửi đánh giá của bạn."
             );
 
             await loadReviews();
@@ -261,22 +261,16 @@ function ReviewSection({ recipe, onChanged, onSummary }) {
                         {comment.length}/{MAX_COMMENT_LENGTH} ký tự
                     </small>
 
-                    {myReview?.status === "pending" && (
-                        <p className="review-pending">
-                            Nhận xét của bạn đang chờ Admin kiểm duyệt.
-                        </p>
-                    )}
-
                     {myReview?.status === "hidden" && (
                         <p className="review-hidden">
-                            Nhận xét trước đó đã bị ẩn. Bạn có thể chỉnh sửa
-                            và gửi lại để Admin kiểm duyệt.
+                            Nhận xét của bạn đã bị Admin ẩn vì vi phạm nên
+                            không còn hiển thị và không tính vào điểm sao.
                         </p>
                     )}
 
                     {myReview?.status === "approved" && (
                         <p className="review-approved">
-                            Nhận xét của bạn đã được duyệt và đang hiển thị.
+                            Nhận xét của bạn đang hiển thị.
                         </p>
                     )}
 

@@ -10,7 +10,8 @@
     "dev": "node --watch server.js",
     "seed": "node src/scripts/seed.js",
     "migrate:refs": "node src/scripts/migrateRecipeRefs.js",
-    "recalc:ratings": "node src/scripts/recalcRatings.js"
+    "recalc:ratings": "node src/scripts/recalcRatings.js",
+    "approve:pending-reviews": "node src/scripts/approvePendingReviews.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

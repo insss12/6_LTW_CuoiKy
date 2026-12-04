@@ -15,6 +15,24 @@ import {
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
 
+// Mỗi dòng nguyên liệu/bước có rowId riêng (chỉ dùng làm key, không gửi lên server)
+// để khi xóa hoặc thêm dòng, React không bị lẫn dữ liệu giữa các dòng.
+let rowCounter = 0;
+const nextRowId = () => `row-${++rowCounter}`;
+
+const createIngredient = (item = {}) => ({
+  rowId: nextRowId(),
+  name: item.name ?? "",
+  quantity: item.quantity ?? "",
+  unit: item.unit ?? ""
+});
+
+const createStep = (item = {}) => ({
+  rowId: nextRowId(),
+  instruction: item.instruction ?? "",
+  timerMinutes: item.timerMinutes ?? ""
+});
+
 const initialForm = {
   title: "",
   description: "",
@@ -25,20 +43,9 @@ const initialForm = {
   difficulty: "Dễ",
   servings: "2",
 
-  ingredients: [
-    {
-      name: "",
-      quantity: "",
-      unit: ""
-    }
-  ],
+  ingredients: [createIngredient()],
 
-  steps: [
-    {
-      instruction: "",
-      timerMinutes: ""
-    }
-  ]
+  steps: [createStep()]
 };
 
 function RecipeFormPage() {
@@ -85,20 +92,24 @@ function RecipeFormPage() {
           difficulty: recipe.difficulty,
           servings: String(recipe.servings),
           ingredients: recipe.ingredients?.length
-            ? recipe.ingredients.map((item) => ({
-                name: item.name || "",
-                quantity:
-                  item.quantity === null || item.quantity === undefined
-                    ? ""
-                    : String(item.quantity),
-                unit: item.unit || ""
-              }))
+            ? recipe.ingredients.map((item) =>
+                createIngredient({
+                  name: item.name || "",
+                  quantity:
+                    item.quantity === null || item.quantity === undefined
+                      ? ""
+                      : String(item.quantity),
+                  unit: item.unit || ""
+                })
+              )
             : initialForm.ingredients,
           steps: recipe.steps?.length
-            ? recipe.steps.map((item) => ({
-                instruction: item.instruction || "",
-                timerMinutes: item.timerMinutes ? String(item.timerMinutes) : ""
-              }))
+            ? recipe.steps.map((item) =>
+                createStep({
+                  instruction: item.instruction || "",
+                  timerMinutes: item.timerMinutes ? String(item.timerMinutes) : ""
+                })
+              )
             : initialForm.steps
         });
       } catch (requestError) {
@@ -226,11 +237,7 @@ function addIngredient() {
       ...previous,
       ingredients: [
         ...previous.ingredients,
-        {
-          name: "",
-          quantity: "",
-          unit: ""
-        }
+        createIngredient()
       ]
     }));
   }
@@ -260,7 +267,7 @@ function addIngredient() {
       ...previous,
       steps: [
         ...previous.steps,
-        { instruction: "", timerMinutes: "" }
+        createStep()
       ]
     }));
   }
@@ -584,7 +591,7 @@ function addIngredient() {
 
           <div
             className="dynamic-form-row ingredient-row"
-            key={index}
+            key={item.rowId}
           >
 
             <div className="form-group">
@@ -661,7 +668,7 @@ function addIngredient() {
 
           <div
             className="step-form-row"
-            key={index}
+            key={step.rowId}
           >
 
             <div className="step-form-heading">

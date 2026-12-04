@@ -142,19 +142,19 @@ export const createReview = asyncHandler(async (req, res) => {
 
     await review.populate("user", "name");
 
-    // Nhận xét mới ở trạng thái "chờ duyệt" nên chưa tính vào điểm trung bình
+    // Nhận xét mới hiện ngay nên tính luôn vào điểm trung bình và số lượt đánh giá
     await refreshRecipeRating(recipe);
 
     res.status(201).json({
         success: true,
-        message: "Nhận xét đã gửi và đang chờ Admin kiểm duyệt",
+        message: "Đã gửi đánh giá của bạn",
         review: formatReview({ ...review.toObject(), recipe })
     });
 });
 
 // PUT /api/reviews/:recipeKey
 // Sửa nhận xét của chính mình (không phải đánh giá thêm lần nữa).
-// Sửa xong quay về "chờ duyệt" để Admin duyệt lại.
+// Trạng thái giữ nguyên: nhận xét đã bị Admin ẩn thì sửa xong vẫn bị ẩn.
 export const updateMyReview = asyncHandler(async (req, res) => {
     const recipe = await resolveRecipe(req.params.recipeKey);
     const { rating, comment } = parseReviewBody(req.body);
@@ -167,10 +167,7 @@ export const updateMyReview = asyncHandler(async (req, res) => {
         {
             $set: {
                 rating,
-                comment,
-                status: "pending",
-                moderatedBy: null,
-                moderatedAt: null
+                comment
             }
         },
         {
@@ -189,7 +186,7 @@ export const updateMyReview = asyncHandler(async (req, res) => {
 
     res.status(200).json({
         success: true,
-        message: "Nhận xét đã cập nhật và đang chờ Admin kiểm duyệt",
+        message: "Đã cập nhật đánh giá của bạn",
         review: formatReview({ ...review.toObject(), recipe })
     });
 });
@@ -224,7 +221,7 @@ export const deleteMyReview = asyncHandler(async (req, res) => {
 export const getAdminReviews = asyncHandler(async (req, res) => {
     const allowedStatuses = ["pending", "approved", "hidden"];
 
-    const status = req.query.status || "pending";
+    const status = req.query.status || "approved";
 
     if (!allowedStatuses.includes(status)) {
         throw ApiError.badRequest("Trạng thái kiểm duyệt không hợp lệ");

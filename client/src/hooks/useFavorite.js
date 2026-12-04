@@ -39,7 +39,7 @@ function useFavorite(recipeId) {
 
                 // Tổng số tim: ai cũng xem được
                 const countData = await apiRequest(
-                    `/likes/${key}`
+                    `/favorites/${key}`
                 );
 
                 if (!active) return;
@@ -49,7 +49,7 @@ function useFavorite(recipeId) {
                 // Nếu đăng nhập thì lấy trạng thái của tài khoản
                 if (isLoggedIn) {
                     const statusData = await apiRequest(
-                        `/likes/${key}/me`,
+                        `/favorites/${key}/me`,
                         { token }
                     );
 
@@ -94,7 +94,7 @@ function useFavorite(recipeId) {
             const key = encodeURIComponent(recipeId);
 
             const data = await apiRequest(
-                `/likes/${key}`,
+                `/favorites/${key}`,
                 {
                     method: isFavorite ? "DELETE" : "PUT",
                     token
