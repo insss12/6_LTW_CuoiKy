@@ -315,3 +315,365 @@
     gap: 9px;
   }
 }
+
+/* ========================================
+   TRANG QUAN TRI: LOAI MON, DUYET CONG THUC, THONG KE
+   Dung chung khung .admin-comments-page o tren
+======================================== */
+
+/* ---------- O nhap lieu dung chung ---------- */
+.admin-category-form input,
+.admin-category-edit input,
+.admin-recipe-reject-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-category-form input::placeholder,
+.admin-category-edit input::placeholder,
+.admin-recipe-reject-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.admin-category-form input:focus,
+.admin-category-edit input:focus,
+.admin-recipe-reject-form textarea:focus {
+  outline: none;
+  border-color: #d8754a;
+  box-shadow: 0 0 0 3px rgba(216, 117, 74, 0.18);
+}
+
+.admin-category-form label,
+.admin-category-edit label,
+.admin-recipe-reject-form label {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--brown-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Loai mon ---------- */
+.admin-category-form {
+  margin: 0 0 26px;
+  padding: 22px;
+  background: var(--surface-faint);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+.admin-category-form h2 {
+  margin: 0 0 4px;
+  color: var(--accent-text);
+  font-size: 19px;
+}
+
+.admin-category-form label:first-of-type {
+  margin-top: 10px;
+}
+
+.admin-category-row {
+  min-width: 0;
+  padding: 19px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(92, 57, 35, 0.035);
+}
+
+.admin-category-edit label:first-of-type {
+  margin-top: 0;
+}
+
+.admin-recipe-desc {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Duyet cong thuc ---------- */
+.admin-recipe-count {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.admin-recipe-card {
+  min-width: 0;
+  padding: 19px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(92, 57, 35, 0.035);
+}
+
+.admin-recipe-card > small {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.admin-recipe-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.admin-recipe-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-recipe-thumb,
+.admin-rank-thumb {
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+}
+
+.admin-recipe-thumb {
+  width: 132px;
+  height: 100px;
+}
+
+.admin-recipe-thumb img,
+.admin-rank-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-recipe-thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 34px;
+}
+
+.admin-recipe-ingredients {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-recipe-ingredients b {
+  color: var(--brown-text);
+}
+
+.admin-recipe-reason {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.admin-recipe-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 13px;
+  color: #d8754a;
+  background: var(--surface);
+  border: 1px solid #d8754a;
+  border-radius: 5px;
+  font-size: 12px;
+  transition: background 0.18s ease;
+}
+
+.admin-recipe-link:hover {
+  background: var(--surface-soft);
+}
+
+.admin-recipe-reject-form {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-soft);
+}
+
+.admin-recipe-reject-form textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.admin-recipe-reject-form > small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.admin-comment-message.admin-recipe-error {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+/* ---------- Thong ke: mon duoc danh gia cao nhat ---------- */
+.admin-rank-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-rank-item {
+  display: grid;
+  grid-template-columns: 38px 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(92, 57, 35, 0.035);
+}
+
+.admin-rank-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--accent-text);
+  background: var(--surface-soft);
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-rank-item:nth-child(1) .admin-rank-number {
+  color: #ffffff;
+  background: #d8754a;
+}
+
+.admin-rank-item:nth-child(2) .admin-rank-number,
+.admin-rank-item:nth-child(3) .admin-rank-number {
+  color: #ffffff;
+  background: #e0a07d;
+}
+
+.admin-rank-thumb {
+  width: 76px;
+  height: 76px;
+}
+
+.admin-rank-info {
+  min-width: 0;
+}
+
+.admin-rank-info a {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.admin-rank-info a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.admin-rank-info small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.admin-rank-score {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin-rank-score strong {
+  display: block;
+  color: #d49b34;
+  font-size: 17px;
+}
+
+.admin-rank-score small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- Dien thoai ---------- */
+@media (max-width: 640px) {
+  .admin-comments-page {
+    padding: 18px 14px;
+  }
+
+  .admin-comments-heading {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-comments-heading h1 {
+    font-size: 23px;
+  }
+
+  .admin-recipe-body {
+    flex-direction: column;
+  }
+
+  .admin-recipe-thumb {
+    width: 100%;
+    height: 170px;
+  }
+
+  .admin-rank-item {
+    grid-template-columns: 34px 60px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .admin-rank-thumb {
+    width: 60px;
+    height: 60px;
+  }
+
+  .admin-rank-number {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .admin-rank-score {
+    grid-column: 2 / -1;
+    text-align: left;
+  }
+
+  .admin-rank-score strong,
+  .admin-rank-score small {
+    display: inline;
+  }
+
+  .admin-rank-score small {
+    margin-left: 8px;
+  }
+}
