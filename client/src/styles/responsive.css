@@ -110,11 +110,11 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 247, 241, 0.97);
+    background: var(--header-m-bg);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid #f3e1d5;
-    box-shadow: 0 2px 12px rgba(199, 102, 61, 0.08);
+    border-bottom: 1px solid var(--header-m-border);
+    box-shadow: var(--header-m-shadow);
   }
 
   .header-container {
@@ -140,17 +140,17 @@
     white-space: nowrap;
     font-size: 13px;
     font-weight: 600;
-    color: #c7663d;
+    color: var(--header-m-accent);
   }
 
   .header-actions .login-link {
     padding: 7px 16px;
-    border: 1px solid #ecd2c2;
+    border: 1px solid var(--header-m-pill-border);
     border-radius: 999px;
     background: var(--surface);
     font-size: 13px;
     font-weight: 600;
-    color: #c7663d;
+    color: var(--header-m-accent);
   }
 
   .header-actions .header-button {
@@ -184,19 +184,19 @@
   .nav-link {
     flex: 0 0 auto;
     padding: 8px 14px;
-    border: 1px solid #f0dccf;
+    border: 1px solid var(--header-m-nav-border);
     border-radius: 999px;
     background: var(--surface);
     font-size: 13px;
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
-    color: #5a4a42;
+    color: var(--header-m-nav-text);
   }
 
   .nav-link:hover {
-    color: #c7663d;
-    border-color: #e5b9a1;
+    color: var(--header-m-accent);
+    border-color: var(--header-m-nav-hover-border);
   }
 
   .nav-link.active {

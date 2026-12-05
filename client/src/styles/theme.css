@@ -34,6 +34,16 @@
   --warn-text: #94651e;
   --ok-bg: #e2f6e8;
   --ok-text: #1e7a3c;
+
+  /* Header tren dien thoai */
+  --header-m-bg: rgba(255, 247, 241, 0.97);
+  --header-m-border: #f3e1d5;
+  --header-m-shadow: 0 2px 12px rgba(199, 102, 61, 0.08);
+  --header-m-accent: #c7663d;
+  --header-m-pill-border: #ecd2c2;
+  --header-m-nav-border: #f0dccf;
+  --header-m-nav-text: #5a4a42;
+  --header-m-nav-hover-border: #e5b9a1;
 }
 
 [data-theme="dark"] {
@@ -61,6 +71,15 @@
   --warn-text: #f2c14e;
   --ok-bg: #16301f;
   --ok-text: #6fd68f;
+
+  --header-m-bg: rgba(31, 25, 22, 0.97);
+  --header-m-border: #3a2f2a;
+  --header-m-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --header-m-accent: #f0a47c;
+  --header-m-pill-border: #4d3e36;
+  --header-m-nav-border: #3a2f2a;
+  --header-m-nav-text: #d6cbc3;
+  --header-m-nav-hover-border: #6b5246;
 }
 
 /* O nhap lieu khong tu dat mau van theo giao dien */

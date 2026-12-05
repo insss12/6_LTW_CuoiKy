@@ -95,6 +95,8 @@ export const removeFavorite = asyncHandler(async (req, res) => {
 // GET /api/favorites/mine
 // Danh sách công thức đã thích của tài khoản, mới nhất trước.
 // Chỉ gồm công thức còn tồn tại và đã được duyệt.
+// Trả về _id của công thức (cùng dạng với recipe.id mà API công thức trả ra),
+// không dùng legacyKey như "mau-1" vì GET /api/recipes/:id chỉ nhận _id.
 export const getMyFavorites = asyncHandler(async (req, res) => {
     const favorites = await Favorite.find({ user: req.user._id })
         .sort({ createdAt: -1 })
@@ -107,7 +109,7 @@ export const getMyFavorites = asyncHandler(async (req, res) => {
 
     const items = favorites
         .filter((favorite) => favorite.recipe)
-        .map((favorite) => recipeKeyOf(favorite.recipe));
+        .map((favorite) => String(favorite.recipe._id));
 
     res.status(200).json({
         success: true,
